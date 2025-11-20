@@ -101,9 +101,9 @@
             <!-- INSERT INTERACTIVE MATERIAL TOGGLE VIZ -->
           </div>
   
-          <div id="raw-materials-sketch" class="my-3">
-            <!-- INSERT SKETCH/PROTOTYPE IMAGE -->
-          </div>
+         <div id="raw-materials-sketch" class="my-3">
+          <img src="assets/interactive_visual_sketch_for_raw_materials.png" alt="Energy chart">
+         </div>
         </div>
   
         <!-- ========== 2. FABRIC PRODUCTION ========== -->
@@ -114,164 +114,155 @@
             represented using a pie chart or bar chart showing energy/emissions breakdown.
           </p>
   
-         <h3>2. Yarn & Fabric Production (Static Chart)</h3>
-<p>
-  Spinning and weaving machines require significant energy. This stage will be
-  represented using a radial min–max energy visualization.
-</p>
 
-<div id="fabric-viz" class="text-center my-4">
-  <svg id="fabric-radial" width="600" height="600"></svg>
-</div>
+        <div id="fabric-viz" class="text-center my-4">
+          <svg id="fabric-radial" width="600" height="600"></svg>
+        </div>
 
-<div id="fabric-viz" class="text-center my-4" style="position:relative;">
-  <svg id="fabric-radial" width="700" height="700"></svg>
+        <div id="fabric-viz" class="text-center my-4" style="position:relative;">
+          <svg id="fabric-radial" width="700" height="700"></svg>
 
-  <!-- Tooltip -->
-  <div id="tooltip2" 
-       style="position:absolute; 
-              padding:6px 10px; 
-              background:white; 
-              border:1px solid #ccc; 
-              border-radius:4px; 
-              font-size:12px;
-              pointer-events:none;
-              opacity:0;">
-  </div>
-</div>
+          <!-- Tooltip -->
+          <div id="tooltip2" 
+              style="position:absolute; 
+                      padding:6px 10px; 
+                      background:white; 
+                      border:1px solid #ccc; 
+                      border-radius:4px; 
+                      font-size:12px;
+                      pointer-events:none;
+                      opacity:0;">
+          </div>
+        </div>
 
-<div id="fabric-legend" style="text-align:center; margin-top:10px;">
-  <span style="display:inline-block; width:15px; height:15px; background:#93c5fd; margin-right:6px;"></span>
-  <span style="margin-right:20px;">Minimum energy (kWh/ton)</span>
+        <div id="fabric-legend" style="text-align:center; margin-top:10px;">
+          <span style="display:inline-block; width:15px; height:15px; background:#93c5fd; margin-right:6px;"></span>
+          <span style="margin-right:20px;">Minimum energy (kWh/ton)</span>
 
-  <span style="display:inline-block; width:15px; height:15px; background:#1d4ed8; margin-right:6px;"></span>
-  <span>Maximum energy (kWh/ton)</span>
-</div>
+          <span style="display:inline-block; width:15px; height:15px; background:#1d4ed8; margin-right:6px;"></span>
+          <span>Maximum energy (kWh/ton)</span>
+        </div>
 
-<script>
-// ========== SPINNING RADIAL ENERGY CHART (ACCURATE VALUES) ==========
+        <script>
+        // ========== SPINNING RADIAL ENERGY CHART (ACCURATE VALUES) ==========
 
-let data2 = [
-  { name: "Washing (synthetic fibres)", min: 129, max: 3718 },
-  { name: "Singeing", min: 25, max: 1030 },
-  { name: "Desizing", min: 109, max: 3500 },
-  { name: "Mercerising", min: 243, max: 7406 },
-  { name: "Scouring", min: 65.7, max: 13117 },
-  { name: "Bleaching", min: 29, max: 3074 },
-  { name: "Batch dyeing", min: 1, max: 12820 },
-  { name: "Continuous dyeing", min: 40.9, max: 9120 },
-  { name: "Printing", min: 2050, max: 42460 },
-  { name: "Batch finishing", min: 42, max: 12818 },
-  { name: "Continuous finishing", min: 29, max: 12818 },
-  { name: "Coating", min: 228, max: 5970 },
-  { name: "Thermal treatment", min: 120, max: 8800 }
-];
+        let data2 = [
+          { name: "Washing (synthetic fibres)", min: 129, max: 3718 },
+          { name: "Singeing", min: 25, max: 1030 },
+          { name: "Desizing", min: 109, max: 3500 },
+          { name: "Mercerising", min: 243, max: 7406 },
+          { name: "Scouring", min: 65.7, max: 13117 },
+          { name: "Bleaching", min: 29, max: 3074 },
+          { name: "Batch dyeing", min: 1, max: 12820 },
+          { name: "Continuous dyeing", min: 40.9, max: 9120 },
+          { name: "Printing", min: 2050, max: 42460 },
+          { name: "Batch finishing", min: 42, max: 12818 },
+          { name: "Continuous finishing", min: 29, max: 12818 },
+          { name: "Coating", min: 228, max: 5970 },
+          { name: "Thermal treatment", min: 120, max: 8800 }
+        ];
 
-let width2 = 700, height2 = 700;
-let cx2 = width2/2, cy2 = height2/2;
+        let width2 = 700, height2 = 700;
+        let cx2 = width2/2, cy2 = height2/2;
 
-let svgEl2 = d3.select("#fabric-radial");
+        let svgEl2 = d3.select("#fabric-radial");
 
-// Linear scaling (ACCURATE)
-let rScale2 = d3.scaleLinear()
-  .domain([0, d3.max(data2, d => d.max)])
-  .range([0, 280]);   // chart radius
+        // Linear scaling (ACCURATE)
+        let rScale2 = d3.scaleLinear()
+          .domain([0, d3.max(data2, d => d.max)])
+          .range([0, 280]);   // chart radius
 
-let aScale2 = d3.scaleBand()
-  .domain(data2.map(d => d.name))
-  .range([0, 2 * Math.PI])
-  .padding(0.1);
+        let aScale2 = d3.scaleBand()
+          .domain(data2.map(d => d.name))
+          .range([0, 2 * Math.PI])
+          .padding(0.1);
 
-let spinner2 = svgEl2.append("g")
-  .attr("transform", `translate(${cx2},${cy2})`);
+        let spinner2 = svgEl2.append("g")
+          .attr("transform", `translate(${cx2},${cy2})`);
 
-let arc2 = d3.arc();
+        let arc2 = d3.arc();
 
-let tooltip2 = d3.select("#tooltip2");
+        let tooltip2 = d3.select("#tooltip2");
 
-// -------- Light blue: from 0 to min (VISIBLE + ACCURATE) --------
-spinner2.selectAll(".min-band")
-  .data(data2)
-  .join("path")
-  .attr("fill", "#93c5fd")
-  .attr("d", d => arc2({
-    innerRadius: 0,
-    outerRadius: rScale2(d.min),
-    startAngle: aScale2(d.name),
-    endAngle: aScale2(d.name) + aScale2.bandwidth()
-  }))
-  .on("mousemove", (event, d) => showTip(event, d))
-  .on("mouseleave", hideTip);
+        // -------- Light blue: from 0 to min (VISIBLE + ACCURATE) --------
+        spinner2.selectAll(".min-band")
+          .data(data2)
+          .join("path")
+          .attr("fill", "#93c5fd")
+          .attr("d", d => arc2({
+            innerRadius: 0,
+            outerRadius: rScale2(d.min),
+            startAngle: aScale2(d.name),
+            endAngle: aScale2(d.name) + aScale2.bandwidth()
+          }))
+          .on("mousemove", (event, d) => showTip(event, d))
+          .on("mouseleave", hideTip);
 
-// -------- Dark blue: from min to max --------
-spinner2.selectAll(".max-band")
-  .data(data2)
-  .join("path")
-  .attr("fill", "#1d4ed8")
-  .attr("opacity", 0.9)
-  .attr("d", d => arc2({
-    innerRadius: rScale2(d.min),
-    outerRadius: rScale2(d.max),
-    startAngle: aScale2(d.name),
-    endAngle: aScale2(d.name) + aScale2.bandwidth()
-  }))
-  .on("mousemove", (event, d) => showTip(event, d))
-  .on("mouseleave", hideTip);
+        // -------- Dark blue: from min to max --------
+        spinner2.selectAll(".max-band")
+          .data(data2)
+          .join("path")
+          .attr("fill", "#1d4ed8")
+          .attr("opacity", 0.9)
+          .attr("d", d => arc2({
+            innerRadius: rScale2(d.min),
+            outerRadius: rScale2(d.max),
+            startAngle: aScale2(d.name),
+            endAngle: aScale2(d.name) + aScale2.bandwidth()
+          }))
+          .on("mousemove", (event, d) => showTip(event, d))
+          .on("mouseleave", hideTip);
 
-// -------- LABELS that do NOT spin --------
-let labelLayer = svgEl2.append("g")
-  .attr("transform", `translate(${cx2},${cy2})`);
+        // -------- LABELS that do NOT spin --------
+        let labelLayer = svgEl2.append("g")
+          .attr("transform", `translate(${cx2},${cy2})`);
 
-labelLayer.selectAll("text")
-  .data(data2)
-  .join("text")
-  .attr("font-size", "12px")
-  .attr("fill", "#111")
-  .attr("text-anchor", "middle")
-  .attr("transform", d => {
-    let angle = aScale2(d.name) + aScale2.bandwidth()/2 - Math.PI/2;
-    let radius = rScale2(d.max) + 30;
+        labelLayer.selectAll("text")
+          .data(data2)
+          .join("text")
+          .attr("font-size", "12px")
+          .attr("fill", "#111")
+          .attr("text-anchor", "middle")
+          .attr("transform", d => {
+            let angle = aScale2(d.name) + aScale2.bandwidth()/2 - Math.PI/2;
+            let radius = rScale2(d.max) + 30;
 
-    let x = Math.cos(angle) * radius;
-    let y = Math.sin(angle) * radius;
+            let x = Math.cos(angle) * radius;
+            let y = Math.sin(angle) * radius;
 
-    let deg = angle * 180/Math.PI;
-    let flip = (deg > 90 || deg < -90) ? 180 : 0;
+            let deg = angle * 180/Math.PI;
+            let flip = (deg > 90 || deg < -90) ? 180 : 0;
 
-    return `translate(${x},${y}) rotate(${deg + flip})`;
-  })
-  .text(d => d.name);
+            return `translate(${x},${y}) rotate(${deg + flip})`;
+          })
+          .text(d => d.name);
 
-// -------- TOOLTIP --------
-function showTip(event, d) {
-  tooltip2.style("opacity", 1)
-  .html(`<b>${d.name}</b><br>
-         Min: ${d.min} kWh/t<br>
-         Max: ${d.max} kWh/t`)
-  .style("left", (event.offsetX + 15) + "px")
-  .style("top", (event.offsetY + 15) + "px");
-}
+        // -------- TOOLTIP --------
+        function showTip(event, d) {
+          tooltip2.style("opacity", 1)
+          .html(`<b>${d.name}</b><br>
+                Min: ${d.min} kWh/t<br>
+                Max: ${d.max} kWh/t`)
+          .style("left", (event.offsetX + 15) + "px")
+          .style("top", (event.offsetY + 15) + "px");
+        }
 
-function hideTip() { tooltip2.style("opacity", 0); }
+        function hideTip() { tooltip2.style("opacity", 0); }
 
-// -------- SPIN ANIMATION --------
-spinner2.node().animate(
-  [
-    { transform:`translate(${cx2}px,${cy2}px) rotate(0deg)` },
-    { transform:`translate(${cx2}px,${cy2}px) rotate(360deg)` }
-  ],
-  {
-    duration: 50000,
-    iterations: Infinity,
-    easing: "linear"
-  }
-);
-</script>
+        // -------- SPIN ANIMATION --------
+        spinner2.node().animate(
+          [
+            { transform:`translate(${cx2}px,${cy2}px) rotate(0deg)` },
+            { transform:`translate(${cx2}px,${cy2}px) rotate(360deg)` }
+          ],
+          {
+            duration: 50000,
+            iterations: Infinity,
+            easing: "linear"
+          }
+        );
+        </script>
 
-
-  <div id="fabric-sketch" class="my-3">
-    <!-- INSERT SKETCH -->
-  </div>
 
         </div>
   
