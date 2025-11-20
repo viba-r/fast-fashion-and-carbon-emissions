@@ -39,284 +39,210 @@
 
   <body class="bg-light">
     <div class="container py-5">
-      <h1 class="text-center mb-3 mt-5">Myé Finalé Projecc Vizualion Versa</h1>
-      <h5 class="text-center mb-5">538astin Santy</h5>
-
-      <div class="row g-4 mb-4">
-        <div class="col-md-6 offset-md-3">
+      <h1 class="text-center mb-3 mt-5">Fast Fashion Lifecycle Visualization</h1>
+      <h5 class="text-center mb-5">CSE 442 — Project Progress Report</h5>
+  
+      <!-- ------------------------------------------------------------ -->
+      <!-- Introduction -->
+      <!-- ------------------------------------------------------------ -->
+      <section id="introduction" class="mb-5">
+        <h2>Introduction</h2>
+        <p>
+          Fast fashion has become a global environmental crisis. The industry
+          produces <strong>10% of global carbon dioxide emissions</strong> and
+          generates <strong>92 million tonnes of textile waste</strong> annually.
+          Although fast fashion makes clothing more accessible, it also accelerates
+          emissions throughout production, manufacturing, transportation, and retail.
+        </p>
+        <p>
+          Our project visualizes the hidden environmental, economic, and social
+          impacts embedded within the global clothing supply chain. We are designing
+          an <strong>explorable timeline</strong> that tracks a garment's entire
+          lifecycle—from raw materials to landfill—while a dynamic
+          <strong>cumulative impact bubble</strong> at the top increases as the user
+          scrolls through each stage.
+        </p>
+      </section>
+  
+      <!-- ------------------------------------------------------------ -->
+      <!-- Global Cumulative Bubble Visualization -->
+      <!-- ------------------------------------------------------------ -->
+      <section id="cumulative-bubble" class="mb-5">
+        <h2>Cumulative Carbon & Water Impact Bubble</h2>
+        <p>
+          As users move through the lifecycle, this bubble grows to represent total
+          emissions and water usage aggregated across all stages.
+        </p>
+  
+        <div id="bubble-viz" class="my-4" style="height: 350px;">
+          <!-- INSERT YOUR BUBBLE VIZ HERE (D3 or Canvas) -->
+        </div>
+  
+        <div id="bubble-sketch" class="my-3">
+          <!-- INSERT SKETCH OR WIREFRAME IMAGE HERE -->
+        </div>
+      </section>
+  
+      <!-- ------------------------------------------------------------ -->
+      <!-- Lifecycle Sections -->
+      <!-- ------------------------------------------------------------ -->
+      <section id="lifecycle" class="mb-5">
+        <h2>Garment Lifecycle Stages</h2>
+        <p>
+          this is a description of each of the stages and the description of our planned visualization, sketches, and prototypes!
+        </p>
+  
+        <!-- ========== 1. RAW MATERIALS ========== -->
+        <div class="mt-4">
+          <h3>1. Raw Materials (Interactive)</h3>
           <p>
-            On trouve de nombreuses bibliothèques de visualisation, mais est-il
-            possible de visualiser des données sur le web ? La réponse est oui.
-            Nous avons donc décidé de les tester concrètement, non pas pour les
-            comparer, mais pour explorer comment chacune donne vie aux données à
-            sa manière.
+            Visualizing emissions and water usage for cotton, polyester, and other fibers.
+            Users can toggle between material types to compare environmental impact.
           </p>
-        </div>
-      </div>
-
-      <!-- ===== Vega-Lite variants ===== -->
-      <div class="row g-4 mb-4">
-        <!-- VL #1: Minimal inline data -->
-        <div class="col-md-4">
-          <div class="card shadow">
-            <div class="card-body">
-              <div id="vl-basic" style="height: 300px"></div>
-            </div>
+  
+          <div id="raw-materials-viz" style="height: 300px;">
+            <!-- INSERT INTERACTIVE MATERIAL TOGGLE VIZ -->
+          </div>
+  
+          <div id="raw-materials-sketch" class="my-3">
+            <!-- INSERT SKETCH/PROTOTYPE IMAGE -->
           </div>
         </div>
-
-        <!-- VL #2: fetch('data.csv') + manual CSV parser -->
-        <div class="col-md-4">
-          <div class="card shadow">
-            <div class="card-body">
-              <div id="vl-fetch" style="height: 300px"></div>
-            </div>
-          </div>
-        </div>
-
-        <!-- VL #3: URL-based CSV -->
-        <div class="col-md-4">
-          <div class="card shadow">
-            <div class="card-body">
-              <div id="vl-url" style="height: 300px"></div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="row g-4 mb-4">
-        <div class="col-md-12 text-center text-muted">
-          Vega-Lite vizualions: (1) inline data, (2) CSV via
-          <code>fetch()</code>, (3) CSV via Vega-Lite <code>data.url</code>.
-        </div>
-      </div>
-      <div class="row g-4 mb-5">
-        <div class="col-md-6 offset-md-3">
+  
+        <!-- ========== 2. FABRIC PRODUCTION ========== -->
+        <div class="mt-4">
+          <h3>2. Yarn & Fabric Production (Static Chart)</h3>
           <p>
-            Mothaíonn Vega-Lite mar an pointe milis idir simplíocht agus
-            cumhacht. Is féidir liom cur síos a dhéanamh ar a bhfuil uaim, agus
-            tarraingíonn sé é. Oibríonn sonraí inlíne go han-mhaith, agus ní
-            chuireann aisghabháil ó CSVanna nó URLanna castacht leis ar chor ar
-            bith. Tá sé dearbhaitheach, glan, agus tugann sé torthaí amhairc
-            duit go tapa - cosúil le hinsint do do shonraí cad atá le déanamh in
-            ionad gach gluaiseacht a chódú.
+            Spinning and weaving machines require significant energy. This stage will be
+            represented using a pie chart or bar chart showing energy/emissions breakdown.
           </p>
-        </div>
-      </div>
-
-      <!-- ===== D3 variants ===== -->
-      <div class="row g-4 mb-4">
-        <!-- D3 #1: Minimal inline data -->
-        <div class="col-md-4">
-          <div class="card shadow">
-            <div class="card-body">
-              <svg id="d3-basic" style="height: 300px"></svg>
-            </div>
+  
+          <div id="fabric-viz" style="height: 300px;">
+            <!-- INSERT VEGA-LITE PIE CHART -->
+          </div>
+  
+          <div id="fabric-sketch" class="my-3">
+            <!-- INSERT SKETCH -->
           </div>
         </div>
-        <div class="col-md-4">
-          <div class="card shadow">
-            <div class="card-body">
-              <svg id="d3-fetch" style="height: 300px"></svg>
-            </div>
-          </div>
-        </div>
-        <!-- D3 #2: fetch('data.csv') + D3's own parser -->
-        <div class="col-md-4">
-          <div class="card shadow">
-            <div class="card-body">
-              <svg id="d3-csv" style="height: 300px"></svg>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="row g-4 mb-4">
-        <!-- D3 #3: D3 CSV -->
-        <div class="col-md-12 text-center text-muted">
-          D3 vizualions without any data, using fetch and using native D3 CSV.
-        </div>
-      </div>
-      <div class="row g-4 mb-5">
-        <div class="col-md-6 offset-md-3">
+  
+        <!-- ========== 3. DYEING ========== -->
+        <div class="mt-4">
+          <h3>3. Dyeing & Finishing (Interactive)</h3>
           <p>
-            D3 er der ting blir virkelige. Du lager ikke bare et diagram – du
-            former det. Hvert rektangel, hver akse og hver overgang er din
-            kontroll. Det er mer kode, helt klart, men det gir deg også mer
-            frihet. Du begynner å sette pris på logikken bak visuell
-            historiefortelling. Det er der kunst møter ingeniørfag.
+            Dyeing and chemical finishing release pollutants into waterways. We will animate
+            a "river" becoming more polluted as users explore this stage.
           </p>
-        </div>
-      </div>
-
-      <!-- ===== Observable Embedding variants ===== -->
-      <div class="row g-4 mb-4">
-        <!-- Observable #1: Single Cell -->
-        <div class="col-md-6">
-          <div class="card shadow">
-            <div class="card-body">
-              <div class="viz-wrap">
-                <div id="observablehq-chartAnimate-710eaa66"></div>
-
-                <link
-                  rel="stylesheet"
-                  href="https://cdn.jsdelivr.net/npm/@observablehq/inspector@5/dist/inspector.css"
-                />
-                <script type="module">
-                  import {
-                    Runtime,
-                    Inspector,
-                  } from "https://cdn.jsdelivr.net/npm/@observablehq/runtime@5/dist/runtime.js";
-                  import define from "https://api.observablehq.com/@lelkin/d3-tutorial-spring-2025.js?v=4";
-                  new Runtime().module(define, (name) => {
-                    if (name === "chartAnimate")
-                      return new Inspector(
-                        document.querySelector(
-                          "#observablehq-chartAnimate-710eaa66"
-                        )
-                      );
-                  });
-                </script>
-              </div>
-            </div>
+  
+          <div id="dye-viz" style="height: 300px;">
+            <!-- INSERT RIVER POLLUTION INTERACTIVE -->
+          </div>
+  
+          <div id="dye-sketch" class="my-3">
+            <!-- SKETCH GOES HERE -->
           </div>
         </div>
-        <!-- Observable #2: Multi Cell -->
-        <div class="col-md-6">
-          <div class="card shadow">
-            <div class="card-body">
-              <div class="viz-wrap">
-                <!-- Observable Multicell Embeddings Start -->
-                <!-- Embeddings from: https://observablehq.com/@lelkin/d3-tutorial-spring-2025 -->
-
-                <!-- Step 1: Club two divs together -->
-                <div id="observablehq-viewof-yearDynamic-eebbcc4a"></div>
-                <div id="observablehq-chartDynamic-3a42edaf"></div>
-
-                <link
-                  rel="stylesheet"
-                  href="https://cdn.jsdelivr.net/npm/@observablehq/inspector@5/dist/inspector.css"
-                />
-                <script type="module">
-                  import {
-                    Runtime,
-                    Inspector,
-                  } from "https://cdn.jsdelivr.net/npm/@observablehq/runtime@5/dist/runtime.js";
-                  import define from "https://api.observablehq.com/@lelkin/d3-tutorial-spring-2025.js?v=4";
-                  new Runtime().module(define, (name) => {
-                    // Step 2: Club the two if statements inside runtime together, as follows:
-                    if (name === "chartDynamic")
-                      return new Inspector(
-                        document.querySelector(
-                          "#observablehq-chartDynamic-3a42edaf"
-                        )
-                      );
-                    if (name === "viewof yearDynamic")
-                      return new Inspector(
-                        document.querySelector(
-                          "#observablehq-viewof-yearDynamic-eebbcc4a"
-                        )
-                      );
-                    // Step 3: Add return true;
-                    return true;
-                  });
-                </script>
-
-                <!-- Observable Multicell Embeddings End -->
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="row g-4 mb-4">
-        <div class="col-md-12 text-center text-muted">
-          Observable embeddings demonstrating single cell and multicell embeds.
-        </div>
-      </div>
-      <div class="row g-4 mb-5">
-        <div class="col-md-6 offset-md-3">
+  
+        <!-- ========== 4. GARMENT MANUFACTURING ========== -->
+        <div class="mt-4">
+          <h3>4. Designing & Garment Construction</h3>
           <p>
-            Waarneembare Inbedding neem D3 en Vega-Lite na 'n ander vlak. Nou
-            kan ek aanhou herhaal, danksy lewende selle, reaktiwiteit en die
-            vermoë om direk in die notaboek te eksperimenteer - dit voel
-            lewendig. En dan hoef ek net die inbedkode te kopieer en te plak.
-            Geen nodigheid om met die plaaslike opstellingsgemors te sukkel nie.
-            Pragtig.
+            Human labor, electricity usage, and industrial machinery contribute to emissions.
+            The visualization will include a factory graphic with emissions and statistics.
           </p>
-        </div>
-      </div>
-
-      <!-- ===== Tableau ===== -->
-      <div class="row g-4 mb-4 justify-content-center">
-        <div class="col-md-6 col-lg-4">
-          <div class="card shadow">
-            <div class="card-body">
-              <div class="vis-wrap">
-                <div
-                  class="tableauPlaceholder"
-                  id="viz1761580567182"
-                  style="position: relative"
-                >
-                  <noscript
-                    ><a href="#"
-                      ><img
-                        alt="Sheet 1 "
-                        src="https:&#47;&#47;public.tableau.com&#47;static&#47;images&#47;te&#47;test_17615805316300&#47;Sheet1&#47;1_rss.png"
-                        style="border: none" /></a></noscript
-                  ><object class="tableauViz" style="display: none">
-                    <param
-                      name="host_url"
-                      value="https%3A%2F%2Fpublic.tableau.com%2F"
-                    />
-                    <param name="embed_code_version" value="3" />
-                    <param name="site_root" value="" />
-                    <param name="name" value="test_17615805316300&#47;Sheet1" />
-                    <param name="tabs" value="no" />
-                    <param name="toolbar" value="yes" />
-                    <param
-                      name="static_image"
-                      value="https:&#47;&#47;public.tableau.com&#47;static&#47;images&#47;te&#47;test_17615805316300&#47;Sheet1&#47;1.png"
-                    />
-                    <param name="animate_transition" value="yes" />
-                    <param name="display_static_image" value="yes" />
-                    <param name="display_spinner" value="yes" />
-                    <param name="display_overlay" value="yes" />
-                    <param name="display_count" value="yes" />
-                    <param name="language" value="en-US" />
-                    <param name="filter" value="publish=yes" />
-                  </object>
-                </div>
-                <script type="text/javascript">
-                  var divElement = document.getElementById("viz1761580567182");
-                  var vizElement = divElement.getElementsByTagName("object")[0];
-                  vizElement.style.width = "100%";
-                  vizElement.style.height =
-                    divElement.offsetWidth * 0.75 + "px";
-                  var scriptElement = document.createElement("script");
-                  scriptElement.src =
-                    "https://public.tableau.com/javascripts/api/viz_v1.js";
-                  vizElement.parentNode.insertBefore(scriptElement, vizElement);
-                </script>
-              </div>
-            </div>
+  
+          <div id="manufacturing-viz" style="height: 300px;">
+            <!-- INSERT FACTORY STATIC VIZ -->
           </div>
         </div>
-      </div>
-      <div class="row g-4 mb-4">
-        <div class="col-md-12 text-center text-muted">
-          Tableau dashboard embed as a single-panel example.
-        </div>
-      </div>
-      <div class="row g-4">
-        <div class="col-md-6 offset-md-3">
+  
+        <!-- ========== 5. TRANSPORTATION ========== -->
+        <div class="mt-4">
+          <h3>5. Transportation (Highly Interactive)</h3>
           <p>
-            Tableau me adiuvat ad explorandum sine ulla necessitate scribendi
-            codicem. Possum trahere et deponere ut tabulas instrumentorum
-            celeriter creem — fabulas narrando et aliis ostendendo data pulchre
-            apparere posse sine ulla linea JavaScript tangenda.
+            The largest emissions stage. Routes across planes, ships, trains, and trucks will
+            be shown on an interactive map, with filters for exporting country and transport mode.
           </p>
+  
+          <div id="transport-viz" style="height: 350px;">
+            <!-- INSERT MAP VIZ -->
+          </div>
+  
+          <div id="transport-sketch" class="my-3">
+            <!-- SKETCH GOES HERE -->
+          </div>
         </div>
-      </div>
+  
+        <!-- ========== 6. STORAGE & RETAIL ========== -->
+        <div class="mt-4">
+          <h3>6. Storage & Retail</h3>
+          <p>
+            Warehousing and retail stores contribute additional energy use through lighting,
+            heating/cooling, and online logistics.
+          </p>
+  
+          <div id="storage-placeholder" class="text-muted">
+            <!-- Placeholder text / small icon -->
+            (Write-up + optional small visual here)
+          </div>
+        </div>
+  
+        <!-- ========== 7. CONSUMER USE ========== -->
+        <div class="mt-4">
+          <h3>7. Consumer Use</h3>
+          <p>
+            Washing, drying, ironing, and microplastic shedding contribute significantly to
+            garment-related emissions during use.
+          </p>
+  
+          <div id="use-phase-viz" style="height: 300px;">
+            <!-- INSERT SMALL ANIMATED VIZ -->
+          </div>
+        </div>
+  
+        <!-- ========== 8. DISPOSAL ========== -->
+        <div class="mt-4">
+          <h3>8. Disposal</h3>
+          <p>
+            Clothes end up in landfills, are incinerated, or recycled. Natural fibers emit methane
+            or CO₂ during decomposition; synthetics stay in the environment for decades.
+          </p>
+  
+          <div id="disposal-viz" style="height: 350px;">
+            <!-- INSERT LANDFILL INTERACTIVE -->
+          </div>
+  
+          <div id="disposal-sketch" class="my-3">
+            <!-- SKETCH -->
+          </div>
+        </div>
+      </section>
+  
+      <!-- ------------------------------------------------------------ -->
+      <!-- Summary -->
+      <!-- ------------------------------------------------------------ -->
+      <section id="summary" class="mb-5">
+        <h2>Summary & Implications</h2>
+        <p>
+          This project demonstrates how emissions accumulate across the lifecycle of fast fashion.
+          By visually connecting each stage, we reveal the hidden environmental and social costs
+          embedded in everyday clothing. Future implications... Why it matters...
+        </p>
+      </section>
+  
+      <!-- ------------------------------------------------------------ -->
+      <!-- Data Sources -->
+      <!-- ------------------------------------------------------------ -->
+      <section id="data-sources" class="mb-5">
+        <h2>Data Sources</h2>
+        <ul>
+          <li>Link here</li>
+          <li>Link here</li>
+ 
+        </ul>
+      </section>
     </div>
+  
     <footer class="bg-dark text-light py-4 mt-5">
       <div class="container text-center">
         <small class="text-secondary">CSE 442 Data Visualization</small>
@@ -324,6 +250,7 @@
       </div>
     </footer>
   </body>
+  
 
   <script src="/js/vl-basic.js"></script>
   <script src="/js/vl-fetch.js"></script>
