@@ -39,8 +39,9 @@
 
   <body class="bg-light">
     <div class="container py-5">
-      <h1 class="text-center mb-3 mt-5">Fast Fashion Lifecycle Visualization</h1>
-      <h5 class="text-center mb-5">CSE 442 — Project Progress Report</h5>
+      <h1 class="text-center mb-3 mt-5">From Thread to End: Understanding the Complete Cycle of Clothing Use</h1>
+      <h5 class="text-center mb-5">CSE 442 Final Project (Progress Report)</h5>
+      <h5 class="text-center mb-5">Viba Raghunathan, Aditi Rana, Anika Tak</h5>
   
       <!-- ------------------------------------------------------------ -->
       <!-- Introduction -->
@@ -49,18 +50,15 @@
         <h2>Introduction</h2>
         <p>
           Fast fashion has become a global environmental crisis. The industry
-          produces <strong>10% of global carbon dioxide emissions</strong> and
-          generates <strong>92 million tonnes of textile waste</strong> annually.
-          Although fast fashion makes clothing more accessible, it also accelerates
-          emissions throughout production, manufacturing, transportation, and retail.
+          produces <strong>10% of global carbon dioxide emissions</strong> according to the Center for Biological Diversity, and
+          generates <strong>92 million tonnes of textile waste</strong> annually according to the UN Environment Programme. 
+          Although fast fashion makes clothing more accessible,  it has also led to exponential increases in emissions
+          throughout production, manufacturing, transportation, and retail processes.
         </p>
         <p>
           Our project visualizes the hidden environmental, economic, and social
-          impacts embedded within the global clothing supply chain. We are designing
-          an <strong>explorable timeline</strong> that tracks a garment's entire
-          lifecycle—from raw materials to landfill—while a dynamic
-          <strong>cumulative impact bubble</strong> at the top increases as the user
-          scrolls through each stage.
+          impacts embedded within the global clothing supply chain. To reveal this often-invisible cost, we will design an explorable timeline visualization highlighting different aspects of garments throughout their lifecycle, from production to the landfill. A dynamic carbon “emission bubble” at the top of the interface will grow progressively as users scroll through the stages, visually aggregating the total carbon footprint of the garment’s lifecycle. 
+
         </p>
       </section>
   
@@ -71,16 +69,9 @@
         <h2>Cumulative Carbon & Water Impact Bubble</h2>
         <p>
           As users move through the lifecycle, this bubble grows to represent total
-          emissions and water usage aggregated across all stages.
+          emissions and water usage aggregated across all stages. (This will probably stay at the top right of the screen)
         </p>
   
-        <div id="bubble-viz" class="my-4" style="height: 350px;">
-          <!-- INSERT YOUR BUBBLE VIZ HERE (D3 or Canvas) -->
-        </div>
-  
-        <div id="bubble-sketch" class="my-3">
-          <!-- INSERT SKETCH OR WIREFRAME IMAGE HERE -->
-        </div>
       </section>
   
       <!-- ------------------------------------------------------------ -->
@@ -90,6 +81,8 @@
         <h2>Garment Lifecycle Stages</h2>
         <p>
           this is a description of each of the stages and the description of our planned visualization, sketches, and prototypes!
+          We are aiming to make our entire article so that as you scroll, the carbon bubble gets affected and you go through all the different visualizations
+          All of these will be supplemented by statistics and some text explaining them since it's an article!
         </p>
   
         <!-- ========== 1. RAW MATERIALS ========== -->
@@ -310,19 +303,18 @@ spinner2.node().animate(
   
         <!-- ========== 5. TRANSPORTATION ========== -->
         <div class="mt-4">
-          <h3>5. Transportation (Highly Interactive)</h3>
+          <h3>5. Transportation (our Most Interactive/largest visualization)</h3>
           <p>
-            The largest emissions stage. Routes across planes, ships, trains, and trucks will
-            be shown on an interactive map, with filters for exporting country and transport mode.
+            The largest emissions stage. Routes across planes, ships/cargo, trains, and trucks will
+            be shown on an interactive map, with filters for exporting country and transport mode. 
+            The user should be able to click on a destination country to highlight everything coming into it!
           </p>
   
           <div id="transport-viz" style="height: 350px;">
-            <!-- INSERT MAP VIZ -->
+            <iframe width="100%" height="500" frameborder="0"
+              src="https://observablehq.com/embed/f211fbb818012e52@206?cell=*"></iframe>
           </div>
-  
-          <div id="transport-sketch" class="my-3">
-            <!-- SKETCH GOES HERE -->
-          </div>
+
         </div>
   
         <!-- ========== 6. STORAGE & RETAIL ========== -->
@@ -331,12 +323,9 @@ spinner2.node().animate(
           <p>
             Warehousing and retail stores contribute additional energy use through lighting,
             heating/cooling, and online logistics.
+            This will most likely just be a writeup part of the article without a visualization attached
           </p>
-  
-          <div id="storage-placeholder" class="text-muted">
-            <!-- Placeholder text / small icon -->
-            (Write-up + optional small visual here)
-          </div>
+
         </div>
   
         <!-- ========== 7. CONSUMER USE ========== -->
