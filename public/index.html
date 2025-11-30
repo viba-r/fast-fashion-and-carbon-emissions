@@ -96,14 +96,282 @@
             Visualizing emissions and water usage for cotton, polyester, and other fibers.
             Users can toggle between material types to compare environmental impact.
           </p>
-  
-          <div id="raw-materials-viz" style="height: 300px;">
-            <!-- INSERT INTERACTIVE MATERIAL TOGGLE VIZ -->
+
+          <div id="raw-materials-viz" style="min-height: 600px;">
+            <style>
+              #raw-materials-viz .material-selector {
+                display: flex;
+                gap: 10px;
+                margin-bottom: 25px;
+                flex-wrap: wrap;
+              }
+              #raw-materials-viz .material-btn {
+                padding: 10px 20px;
+                border: 2px solid #d1d5db;
+                background: white;
+                border-radius: 8px;
+                cursor: pointer;
+                font-size: 14px;
+                font-weight: 500;
+                transition: all 0.2s;
+              }
+              #raw-materials-viz .material-btn:hover {
+                border-color: #3b82f6;
+                background: #eff6ff;
+              }
+              #raw-materials-viz .material-btn.active {
+                background: #3b82f6;
+                color: white;
+                border-color: #3b82f6;
+              }
+              #raw-materials-viz .chart-container {
+                background: white;
+                padding: 30px;
+                border-radius: 8px;
+                box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+              }
+              #raw-materials-viz .bar {
+                transition: opacity 0.3s;
+              }
+              #raw-materials-viz .bar:hover {
+                opacity: 0.8 !important;
+              }
+              #raw-materials-viz .axis-label {
+                font-size: 12px;
+                fill: #374151;
+                font-weight: 500;
+              }
+              #raw-materials-viz .tick text {
+                font-size: 11px;
+                fill: #6b7280;
+              }
+              #raw-materials-viz .tick line {
+                stroke: #e5e7eb;
+              }
+              #raw-materials-viz .domain {
+                stroke: #9ca3af;
+              }
+              #raw-materials-viz .tooltip-rm {
+                position: absolute;
+                padding: 10px 14px;
+                background: white;
+                border: 1px solid #d1d5db;
+                border-radius: 6px;
+                font-size: 13px;
+                pointer-events: none;
+                opacity: 0;
+                box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+                z-index: 1000;
+                max-width: 250px;
+              }
+              #raw-materials-viz .tooltip-rm strong {
+                color: #1f2937;
+                display: block;
+                margin-bottom: 4px;
+                font-size: 14px;
+              }
+              #raw-materials-viz .tooltip-rm .tooltip-value {
+                color: #6b7280;
+                margin: 2px 0;
+              }
+              #raw-materials-viz .year-display {
+                text-align: right;
+                color: #9ca3af;
+                font-size: 12px;
+                margin-bottom: 15px;
+                font-style: italic;
+              }
+              #raw-materials-viz .material-label {
+                color: #6b7280;
+                font-size: 13px;
+                margin-bottom: 10px;
+              }
+            </style>
+
+            <div class="material-label">Select a Material: Cotton | Polyester | Recycled Polyester | Organic Cotton</div>
+            
+            <div class="material-selector">
+              <button class="material-btn active" data-material="cotton">Cotton</button>
+              <button class="material-btn" data-material="polyester">Polyester</button>
+              <button class="material-btn" data-material="organic-cotton">Organic Cotton</button>
+              <button class="material-btn" data-material="recycled-polyester">Recycled Polyester</button>
+            </div>
+
+            <div class="chart-container">
+              <svg id="raw-materials-chart"></svg>
+            </div>
+
+            <div class="year-display">Year: 2018</div>
+
+            <div class="tooltip-rm" id="tooltip-rm"></div>
           </div>
-  
-         <div id="raw-materials-sketch" class="my-3">
-          <img src="assets/interactive_visual_sketch_for_raw_materials.png" alt="Energy chart">
-         </div>
+
+          <script>
+            (function() {
+              // Environmental impact data per kg of fiber
+              const materialData = {
+                'cotton': {
+                  name: 'Cotton',
+                  water: 10000,
+                  energy: 55,
+                  emissions: 5.89,
+                  pollutants: 340,
+                  color: '#93c5fd'
+                },
+                'polyester': {
+                  name: 'Polyester',
+                  water: 62,
+                  energy: 125,
+                  emissions: 9.52,
+                  pollutants: 220,
+                  color: '#1d4ed8'
+                },
+                'organic-cotton': {
+                  name: 'Organic Cotton',
+                  water: 180,
+                  energy: 34,
+                  emissions: 3.17,
+                  pollutants: 45,
+                  color: '#86efac'
+                },
+                'recycled-polyester': {
+                  name: 'Recycled Polyester',
+                  water: 45,
+                  energy: 59,
+                  emissions: 3.46,
+                  pollutants: 90,
+                  color: '#a78bfa'
+                }
+              };
+
+              let currentMaterial = 'cotton';
+              const tooltip = d3.select('#tooltip-rm');
+
+              // Chart dimensions
+              const margin = {top: 30, right: 30, bottom: 90, left: 90};
+              const width = 800 - margin.left - margin.right;
+              const height = 400 - margin.top - margin.bottom;
+
+              const svg = d3.select('#raw-materials-chart')
+                .attr('width', width + margin.left + margin.right)
+                .attr('height', height + margin.top + margin.bottom)
+                .append('g')
+                .attr('transform', `translate(${margin.left},${margin.top})`);
+
+              const categories = [
+                { key: 'water', label: 'Water Consumption', unit: 'liters/kg', max: 11000 },
+                { key: 'energy', label: 'Energy Consumption', unit: 'MJ/kg', max: 140 },
+                { key: 'emissions', label: 'Greenhouse Gasses', unit: 'kg CO₂e/kg', max: 11 },
+                { key: 'pollutants', label: 'Pollutants Emitted', unit: 'index', max: 400 }
+              ];
+
+              // Scales
+              const x = d3.scaleBand()
+                .domain(categories.map(d => d.label))
+                .range([0, width])
+                .padding(0.25);
+
+              // Y scale will be dynamic based on selected material
+              const yScales = {};
+              categories.forEach(cat => {
+                yScales[cat.key] = d3.scaleLinear()
+                  .domain([0, cat.max])
+                  .range([height, 0]);
+              });
+
+              // X axis
+              svg.append('g')
+                .attr('class', 'x-axis')
+                .attr('transform', `translate(0,${height})`)
+                .call(d3.axisBottom(x))
+                .selectAll('text')
+                .attr('class', 'axis-label')
+                .style('text-anchor', 'end')
+                .attr('dx', '-.8em')
+                .attr('dy', '.15em')
+                .attr('transform', 'rotate(-35)');
+
+              // Y axis
+              svg.append('g')
+                .attr('class', 'y-axis')
+                .call(d3.axisLeft(yScales['water']).ticks(8));
+
+              // Y axis label
+              const yLabel = svg.append('text')
+                .attr('transform', 'rotate(-90)')
+                .attr('y', -60)
+                .attr('x', -height / 2)
+                .attr('class', 'axis-label')
+                .style('text-anchor', 'middle')
+                .style('font-size', '13px')
+                .text('Environmental Impact (various units)');
+
+              // Create bars
+              const bars = svg.selectAll('.bar')
+                .data(categories)
+                .enter()
+                .append('rect')
+                .attr('class', 'bar')
+                .attr('x', d => x(d.label))
+                .attr('width', x.bandwidth())
+                .attr('y', height)
+                .attr('height', 0)
+                .attr('fill', materialData[currentMaterial].color)
+                .attr('rx', 4);
+
+              // Hover effects
+              bars.on('mouseover', function(event, d) {
+                const value = materialData[currentMaterial][d.key];
+                tooltip
+                  .style('opacity', 1)
+                  .html(`
+                    <strong>${materialData[currentMaterial].name}</strong>
+                    <div class="tooltip-value">${d.label}</div>
+                    <div class="tooltip-value"><strong>${value.toLocaleString()}</strong> ${d.unit}</div>
+                  `)
+                  .style('left', (event.pageX + 15) + 'px')
+                  .style('top', (event.pageY - 30) + 'px');
+              })
+              .on('mousemove', function(event) {
+                tooltip
+                  .style('left', (event.pageX + 15) + 'px')
+                  .style('top', (event.pageY - 30) + 'px');
+              })
+              .on('mouseout', function() {
+                tooltip.style('opacity', 0);
+              });
+
+              // Function to update chart
+              function updateChart(material) {
+                const data = materialData[material];
+                
+                bars.transition()
+                  .duration(600)
+                  .attr('y', d => {
+                    const value = data[d.key];
+                    return yScales[d.key](value);
+                  })
+                  .attr('height', d => {
+                    const value = data[d.key];
+                    return height - yScales[d.key](value);
+                  })
+                  .attr('fill', data.color);
+              }
+
+              // Initial animation
+              updateChart(currentMaterial);
+
+              // Material selector functionality
+              document.querySelectorAll('#raw-materials-viz .material-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                  document.querySelectorAll('#raw-materials-viz .material-btn').forEach(b => b.classList.remove('active'));
+                  this.classList.add('active');
+                  currentMaterial = this.dataset.material;
+                  updateChart(currentMaterial);
+                });
+              });
+            })();
+          </script>
         </div>
 
                 <!-- ========== 2. FABRIC PRODUCTION ========== -->
