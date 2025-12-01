@@ -1009,7 +1009,8 @@
           </p>
 
           <!-- Container for disposal visualization -->
-          <div id="disposal-viz" style="height: 350px;"></div>
+          <div id="disposal-viz"></div>
+
 
           <!-- Inline D3 code for Disposal section -->
           <script>
@@ -1076,7 +1077,7 @@
               const container = d3
                 .create("div")
                 .style("position", "relative")
-                .style("width", width + "px")
+                .style("width", "100%")
                 .style("font-family", "'Source Sans 3', system-ui, sans-serif");
 
               // ============================================================
