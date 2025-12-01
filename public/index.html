@@ -921,19 +921,21 @@
         </div>
         <!-- ========== 3. DYEING ========== -->
         <div class="mt-4">
-          <h3>3. Dyeing & Finishing (Interactive)</h3>
-          <p>
-            Dyeing and chemical finishing release pollutants into waterways. We will animate
-            a "river" becoming more polluted as users explore this stage.
-          </p>
+          <h3>3. Dyeing & Finishing </h3>
   
           <div id="dye-viz" style="height: 300px;">
-            <!-- INSERT RIVER POLLUTION INTERACTIVE -->
+            <div id="observablehq-38490b7d"></div>
+              <p>Credit: <a href="https://observablehq.com/d/a56defc3eff7281f@66">Pollutants in Textile Dyeing Wastewater by Viba</a></p>
+
+              <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@observablehq/inspector@5/dist/inspector.css">
+              <script type="module">
+              import {Runtime, Inspector} from "https://cdn.jsdelivr.net/npm/@observablehq/runtime@5/dist/runtime.js";
+              import define from "https://api.observablehq.com/d/a56defc3eff7281f@66.js?v=4";
+              new Runtime().module(define, Inspector.into("#observablehq-38490b7d"));
+              </script>
           </div>
   
-          <div id="dye-sketch" class="my-3">
-            <!-- SKETCH GOES HERE -->
-          </div>
+
         </div>
   
         <!-- ========== 4. GARMENT MANUFACTURING ========== -->
