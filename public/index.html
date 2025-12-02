@@ -172,7 +172,7 @@
       <!-- ------------------------------------------------------------ -->
       <!-- Lifecycle Sections -->
       <!-- ------------------------------------------------------------ -->
-      <section id="lifecycle" class="mb-5">
+     <section id="lifecycle" class="mb-5">
         <h2>Garment Lifecycle Stages</h2>
         <p>
           this is a description of each of the stages and the description of our planned visualization, sketches, and prototypes!
@@ -180,42 +180,41 @@
           All of these will be supplemented by statistics and some text explaining them since it's an article!
         </p>
   
-       <!-- ========== 1. RAW MATERIALS ========== -->
-        <div class="mt-4">
+       <div class="mt-4">
           <h3>1. Raw Materials (Interactive)</h3>
           <p>
-            Visualizing emissions and water usage for cotton, polyester, and other fibers.
-            Users can toggle between material types to compare environmental impact.
-          </p>
+           Visualizing the energy use of cotton and polyester highlights how differently each fabric consumes power during production. A toggle lets users compare which materials require the most energy in terms of water, pollution and energy. Higher energy demand translates to greater emissions and resource strain, making certain fabrics significantly more harmful in fast fashion supply chains.
+         </p>
 
           <div id="raw-materials-viz" style="min-height: 600px;">
             <style>
-              #raw-materials-viz {
-                position: relative;
-              }
-              #raw-materials-viz::before {
-                content: '';
-                position: absolute;
-                top: 0;
-                left: 0;
-                right: 0;
-                bottom: 0;
-                background: 
-                  radial-gradient(circle at 20% 30%, rgba(16, 185, 129, 0.08) 0%, transparent 50%),
-                  radial-gradient(circle at 80% 70%, rgba(59, 130, 246, 0.08) 0%, transparent 50%),
-                  radial-gradient(circle at 50% 50%, rgba(14, 165, 233, 0.06) 0%, transparent 60%);
-                pointer-events: none;
-                animation: float 25s ease-in-out infinite;
-                z-index: 0;
-              }
-              @keyframes float {
-                0%, 100% { transform: translate(0, 0); }
-                50% { transform: translate(10px, -10px); }
+              body {
+                font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+                padding: 40px;
+                background: #f8fafc;
               }
               
-              #raw-materials-viz > * {
+              .container {
+                max-width: 1000px;
+                margin: 0 auto;
+              }
+              
+              .mt-4 {
+                margin-top: 1rem;
+              }
+              
+              h3 {
+                color: #1e293b;
+                margin-bottom: 10px;
+              }
+              
+              p {
+                color: #64748b;
+                margin-bottom: 30px;
+              }
+
+              #raw-materials-viz {
                 position: relative;
-                z-index: 1;
               }
               
               #raw-materials-viz .material-label {
@@ -225,10 +224,6 @@
                 font-weight: 700;
                 letter-spacing: 0.5px;
               }
-              #raw-materials-viz .material-label::before {
-                content: '👉 ';
-                margin-right: 4px;
-              }
               
               #raw-materials-viz .material-selector {
                 display: flex;
@@ -236,6 +231,7 @@
                 margin-bottom: 35px;
                 flex-wrap: wrap;
               }
+              
               #raw-materials-viz .material-btn {
                 padding: 16px 32px;
                 border: none;
@@ -251,16 +247,13 @@
                 letter-spacing: 0.3px;
                 position: relative;
               }
-              #raw-materials-viz .material-btn::after {
-                content: attr(data-emoji);
-                margin-left: 8px;
-                font-size: 18px;
-              }
+              
               #raw-materials-viz .material-btn:hover {
                 opacity: 0.9;
                 transform: translateY(-2px) scale(1.02);
                 box-shadow: 0 8px 25px rgba(14, 165, 233, 0.35);
               }
+              
               #raw-materials-viz .material-btn.active {
                 opacity: 1;
                 transform: scale(1.05);
@@ -277,40 +270,12 @@
                 overflow: hidden;
                 border: 3px solid rgba(14, 165, 233, 0.1);
               }
-              #raw-materials-viz .chart-container::before {
-                content: '';
-                position: absolute;
-                top: -50%;
-                right: -50%;
-                width: 200%;
-                height: 200%;
-                background: 
-                  radial-gradient(circle at 30% 40%, rgba(14, 165, 233, 0.05) 0%, transparent 40%),
-                  radial-gradient(circle at 70% 60%, rgba(16, 185, 129, 0.05) 30%, transparent 60%);
-                pointer-events: none;
-                animation: rotate 40s linear infinite;
-              }
-              @keyframes rotate {
-                from { transform: rotate(0deg); }
-                to { transform: rotate(360deg); }
-              }
-              
-              #raw-materials-viz .chart-label {
-                position: absolute;
-                font-size: 60px;
-                opacity: 0.06;
-                pointer-events: none;
-                z-index: 0;
-              }
-              #raw-materials-viz .emoji-water { top: 30px; right: 40px; }
-              #raw-materials-viz .emoji-energy { bottom: 120px; left: 30px; }
-              #raw-materials-viz .emoji-planet { top: 50%; right: 30px; transform: translateY(-50%); }
-              #raw-materials-viz .emoji-leaf { bottom: 40px; right: 80px; }
               
               #raw-materials-viz .bar {
                 transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
                 filter: drop-shadow(0 4px 8px rgba(14, 165, 233, 0.2));
               }
+              
               #raw-materials-viz .bar:hover {
                 opacity: 0.85 !important;
                 transform: scaleY(1.03);
@@ -323,15 +288,18 @@
                 font-weight: 700;
                 letter-spacing: 0.3px;
               }
+              
               #raw-materials-viz .tick text {
                 font-size: 12px;
                 fill: #64748b;
                 font-weight: 600;
               }
+              
               #raw-materials-viz .tick line {
                 stroke: rgba(148, 163, 184, 0.2);
                 stroke-width: 1;
               }
+              
               #raw-materials-viz .domain {
                 stroke: #cbd5e0;
                 stroke-width: 2;
@@ -352,10 +320,7 @@
                 color: white;
                 transition: opacity 0.3s;
               }
-              #raw-materials-viz .tooltip-rm::before {
-                content: '📊 ';
-                font-size: 18px;
-              }
+              
               #raw-materials-viz .tooltip-rm strong {
                 color: white;
                 display: block;
@@ -363,6 +328,7 @@
                 font-size: 17px;
                 font-weight: 800;
               }
+              
               #raw-materials-viz .tooltip-rm .tooltip-value {
                 color: rgba(255,255,255,0.95);
                 margin: 5px 0;
@@ -376,65 +342,18 @@
                 margin-top: 25px;
                 font-weight: 600;
               }
-              #raw-materials-viz .year-display::before {
-                content: '📅 ';
-              }
-              
-              /* Decorative floating elements */
-              #raw-materials-viz .deco-circle {
-                position: absolute;
-                border-radius: 50%;
-                pointer-events: none;
-                z-index: 0;
-              }
-              #raw-materials-viz .deco-1 {
-                width: 280px;
-                height: 280px;
-                top: 8%;
-                left: -8%;
-                background: radial-gradient(circle, rgba(14, 165, 233, 0.12) 0%, transparent 70%);
-                animation: pulse 10s ease-in-out infinite;
-              }
-              #raw-materials-viz .deco-2 {
-                width: 200px;
-                height: 200px;
-                bottom: 15%;
-                right: -5%;
-                background: radial-gradient(circle, rgba(16, 185, 129, 0.12) 0%, transparent 70%);
-                animation: pulse 8s ease-in-out infinite 2s;
-              }
-              #raw-materials-viz .deco-3 {
-                width: 150px;
-                height: 150px;
-                top: 50%;
-                right: 10%;
-                background: radial-gradient(circle, rgba(59, 130, 246, 0.1) 0%, transparent 70%);
-                animation: pulse 12s ease-in-out infinite 4s;
-              }
-              @keyframes pulse {
-                0%, 100% { transform: scale(1); opacity: 0.4; }
-                50% { transform: scale(1.15); opacity: 0.6; }
-              }
             </style>
-
-            <div class="deco-circle deco-1"></div>
-            <div class="deco-circle deco-2"></div>
-            <div class="deco-circle deco-3"></div>
 
             <div class="material-label">Select a material</div>
             
             <div class="material-selector">
-              <button class="material-btn active" data-material="cotton" data-emoji="🌿">Cotton</button>
-              <button class="material-btn" data-material="polyester" data-emoji="🧪">Polyester</button>
-              <button class="material-btn" data-material="organic-cotton" data-emoji="🌱">Organic Cotton</button>
-              <button class="material-btn" data-material="recycled-polyester" data-emoji="♻️">Recycled Polyester</button>
+              <button class="material-btn active" data-material="cotton">Cotton</button>
+              <button class="material-btn" data-material="polyester">Polyester</button>
+              <button class="material-btn" data-material="organic-cotton">Organic Cotton</button>
+              <button class="material-btn" data-material="recycled-polyester">Recycled Polyester</button>
             </div>
 
             <div class="chart-container">
-              <div class="chart-label emoji-water">💧</div>
-              <div class="chart-label emoji-energy">⚡</div>
-              <div class="chart-label emoji-planet">🌍</div>
-              <div class="chart-label emoji-leaf">🍃</div>
               <svg id="raw-materials-chart"></svg>
             </div>
 
@@ -442,180 +361,180 @@
 
             <div class="tooltip-rm" id="tooltip-rm"></div>
           </div>
-
-          <script>
-            (function() {
-              // Environmental impact data per kg of fiber
-              const materialData = {
-                'cotton': {
-                  name: 'Cotton',
-                  water: 10000,
-                  energy: 55,
-                  emissions: 5.89,
-                  pollutants: 340,
-                  color: '#0ea5e9'
-                },
-                'polyester': {
-                  name: 'Polyester',
-                  water: 62,
-                  energy: 125,
-                  emissions: 9.52,
-                  pollutants: 220,
-                  color: '#06b6d4'
-                },
-                'organic-cotton': {
-                  name: 'Organic Cotton',
-                  water: 180,
-                  energy: 34,
-                  emissions: 3.17,
-                  pollutants: 45,
-                  color: '#10b981'
-                },
-                'recycled-polyester': {
-                  name: 'Recycled Polyester',
-                  water: 45,
-                  energy: 59,
-                  emissions: 3.46,
-                  pollutants: 90,
-                  color: '#14b8a6'
-                }
-              };
-
-              let currentMaterial = 'cotton';
-              const tooltip = d3.select('#tooltip-rm');
-
-              // Chart dimensions
-              const margin = {top: 40, right: 40, bottom: 80, left: 90};
-              const width = 900 - margin.left - margin.right;
-              const height = 450 - margin.top - margin.bottom;
-
-              const svg = d3.select('#raw-materials-chart')
-                .attr('width', width + margin.left + margin.right)
-                .attr('height', height + margin.top + margin.bottom)
-                .append('g')
-                .attr('transform', `translate(${margin.left},${margin.top})`);
-
-              const categories = [
-                { key: 'water', label: 'Water', unit: 'L/kg', max: 11000, emoji: '💧' },
-                { key: 'energy', label: 'Energy', unit: 'MJ/kg', max: 140, emoji: '⚡' },
-                { key: 'emissions', label: 'Emissions', unit: 'kg CO₂', max: 11, emoji: '☁️' },
-                { key: 'pollutants', label: 'Pollutants', unit: 'index', max: 400, emoji: '🏭' }
-              ];
-
-              // Scales
-              const x = d3.scaleBand()
-                .domain(categories.map(d => d.label))
-                .range([0, width])
-                .padding(0.25);
-
-              // Y scale will be dynamic based on selected material
-              const yScales = {};
-              categories.forEach(cat => {
-                yScales[cat.key] = d3.scaleLinear()
-                  .domain([0, cat.max])
-                  .range([height, 0]);
-              });
-
-              // X axis
-              svg.append('g')
-                .attr('class', 'x-axis')
-                .attr('transform', `translate(0,${height})`)
-                .call(d3.axisBottom(x).tickFormat((d, i) => categories[i].emoji + ' ' + d))
-                .selectAll('text')
-                .attr('class', 'axis-label')
-                .style('text-anchor', 'middle')
-                .attr('dy', '1em');
-
-              // Y axis
-              svg.append('g')
-                .attr('class', 'y-axis')
-                .call(d3.axisLeft(yScales['water']).ticks(8));
-
-              // Y axis label
-              svg.append('text')
-                .attr('transform', 'rotate(-90)')
-                .attr('y', -65)
-                .attr('x', -height / 2)
-                .attr('class', 'axis-label')
-                .style('text-anchor', 'middle')
-                .text('Environmental Impact (various units)');
-
-              // Create bars
-              const bars = svg.selectAll('.bar')
-                .data(categories)
-                .enter()
-                .append('rect')
-                .attr('class', 'bar')
-                .attr('x', d => x(d.label))
-                .attr('width', x.bandwidth())
-                .attr('y', height)
-                .attr('height', 0)
-                .attr('fill', materialData[currentMaterial].color)
-                .attr('rx', 12)
-                .style('opacity', 0.9);
-
-              // Hover effects
-              bars.on('mouseover', function(event, d) {
-                const value = materialData[currentMaterial][d.key];
-                tooltip
-                  .style('opacity', 1)
-                  .html(`
-                    <strong>${d.emoji} ${materialData[currentMaterial].name}</strong>
-                    <div class="tooltip-value">${d.label}</div>
-                    <div class="tooltip-value"><strong>${value.toLocaleString()}</strong> ${d.unit}</div>
-                  `)
-                  .style('left', (event.pageX + 15) + 'px')
-                  .style('top', (event.pageY - 30) + 'px');
-              })
-              .on('mousemove', function(event) {
-                tooltip
-                  .style('left', (event.pageX + 15) + 'px')
-                  .style('top', (event.pageY - 30) + 'px');
-              })
-              .on('mouseout', function() {
-                tooltip.style('opacity', 0);
-              });
-
-              // Function to update chart
-              function updateChart(material) {
-                const data = materialData[material];
-                
-                bars.transition()
-                  .duration(800)
-                  .ease(d3.easeCubicOut)
-                  .attr('y', d => {
-                    const value = data[d.key];
-                    return yScales[d.key](value);
-                  })
-                  .attr('height', d => {
-                    const value = data[d.key];
-                    return height - yScales[d.key](value);
-                  })
-                  .attr('fill', data.color)
-                  .style('opacity', 0.9);
-              }
-
-              // Initial animation
-              updateChart(currentMaterial);
-
-              // Material selector functionality
-              document.querySelectorAll('#raw-materials-viz .material-btn').forEach(btn => {
-                btn.addEventListener('click', function() {
-                  document.querySelectorAll('#raw-materials-viz .material-btn').forEach(b => b.classList.remove('active'));
-                  this.classList.add('active');
-                  currentMaterial = this.dataset.material;
-                  updateChart(currentMaterial);
-                });
-              });
-            })();
-          </script>
         </div>
 
-<!-- ========== 2. FABRIC PRODUCTION ========== -->
+      <script>
+        (function() {
+          // Environmental impact data per kg of fiber
+          const materialData = {
+            'cotton': {
+              name: 'Cotton',
+              water: 10000,
+              energy: 55,
+              emissions: 5.89,
+              pollutants: 340,
+              color: '#0ea5e9'
+            },
+            'polyester': {
+              name: 'Polyester',
+              water: 62,
+              energy: 125,
+              emissions: 9.52,
+              pollutants: 220,
+              color: '#06b6d4'
+            },
+            'organic-cotton': {
+              name: 'Organic Cotton',
+              water: 180,
+              energy: 34,
+              emissions: 3.17,
+              pollutants: 45,
+              color: '#10b981'
+            },
+            'recycled-polyester': {
+              name: 'Recycled Polyester',
+              water: 45,
+              energy: 59,
+              emissions: 3.46,
+              pollutants: 90,
+              color: '#14b8a6'
+            }
+          };
+
+          let currentMaterial = 'cotton';
+          const tooltip = d3.select('#tooltip-rm');
+
+          // Chart dimensions
+          const margin = {top: 40, right: 40, bottom: 80, left: 90};
+          const width = 900 - margin.left - margin.right;
+          const height = 450 - margin.top - margin.bottom;
+
+          const svg = d3.select('#raw-materials-chart')
+            .attr('width', width + margin.left + margin.right)
+            .attr('height', height + margin.top + margin.bottom)
+            .append('g')
+            .attr('transform', `translate(${margin.left},${margin.top})`);
+
+          const categories = [
+            { key: 'water', label: 'Water', unit: 'L/kg', max: 11000 },
+            { key: 'energy', label: 'Energy', unit: 'MJ/kg', max: 140 },
+            { key: 'emissions', label: 'Emissions', unit: 'kg CO₂', max: 11 },
+            { key: 'pollutants', label: 'Pollutants', unit: 'index', max: 400 }
+          ];
+
+          // Scales
+          const x = d3.scaleBand()
+            .domain(categories.map(d => d.label))
+            .range([0, width])
+            .padding(0.25);
+
+          // Y scales for each metric
+          const yScales = {};
+          categories.forEach(cat => {
+            yScales[cat.key] = d3.scaleLinear()
+              .domain([0, cat.max])
+              .range([height, 0]);
+          });
+
+          // X axis
+          svg.append('g')
+            .attr('class', 'x-axis')
+            .attr('transform', `translate(0,${height})`)
+            .call(d3.axisBottom(x))
+            .selectAll('text')
+            .attr('class', 'axis-label')
+            .style('text-anchor', 'middle')
+            .attr('dy', '1em');
+
+          // Y axis (uses water scale as a reference)
+          svg.append('g')
+            .attr('class', 'y-axis')
+            .call(d3.axisLeft(yScales['water']).ticks(8));
+
+          // Y axis label
+          svg.append('text')
+            .attr('transform', 'rotate(-90)')
+            .attr('y', -65)
+            .attr('x', -height / 2)
+            .attr('class', 'axis-label')
+            .style('text-anchor', 'middle')
+            .text('Environmental Impact (various units)');
+
+          // Create bars
+          const bars = svg.selectAll('.bar')
+            .data(categories)
+            .enter()
+            .append('rect')
+            .attr('class', 'bar')
+            .attr('x', d => x(d.label))
+            .attr('width', x.bandwidth())
+            .attr('y', height)
+            .attr('height', 0)
+            .attr('fill', materialData[currentMaterial].color)
+            .attr('rx', 12)
+            .style('opacity', 0.9);
+
+          // Hover effects
+          bars.on('mouseover', function(event, d) {
+            const value = materialData[currentMaterial][d.key];
+            tooltip
+              .style('opacity', 1)
+              .html(`
+                <strong>${materialData[currentMaterial].name}</strong>
+                <div class="tooltip-value">${d.label}</div>
+                <div class="tooltip-value"><strong>${value.toLocaleString()}</strong> ${d.unit}</div>
+              `)
+              .style('left', (event.pageX + 15) + 'px')
+              .style('top', (event.pageY - 30) + 'px');
+          })
+          .on('mousemove', function(event) {
+            tooltip
+              .style('left', (event.pageX + 15) + 'px')
+              .style('top', (event.pageY - 30) + 'px');
+          })
+          .on('mouseout', function() {
+            tooltip.style('opacity', 0);
+          });
+
+          // Function to update chart
+          function updateChart(material) {
+            const data = materialData[material];
+            
+            bars.transition()
+              .duration(800)
+              .ease(d3.easeCubicOut)
+              .attr('y', d => {
+                const value = data[d.key];
+                return yScales[d.key](value);
+              })
+              .attr('height', d => {
+                const value = data[d.key];
+                return height - yScales[d.key](value);
+              })
+              .attr('fill', data.color)
+              .style('opacity', 0.9);
+          }
+
+          // Initial animation
+          updateChart(currentMaterial);
+
+          // Material selector functionality
+          document.querySelectorAll('#raw-materials-viz .material-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+              document.querySelectorAll('#raw-materials-viz .material-btn').forEach(b => b.classList.remove('active'));
+              this.classList.add('active');
+              currentMaterial = this.dataset.material;
+              updateChart(currentMaterial);
+            });
+          });
+        })();
+      </script>
+
+        <!-- ========== 2. FABRIC PRODUCTION ========== -->
         <div class="mt-4">
           <h3>2. Yarn & Fabric Production (Static Chart)</h3>
           <p>
-            Spinning and weaving machines require significant energy. This stage shows energy consumption ranges (kWh/ton) for different fabric processing stages.
+           Spinning, weaving, and finishing are some of the most energy-hungry steps in textile manufacturing, drawing large amounts of electricity to keep machines running. This chart compares the energy consumption ranges (kWh/ton) for each processing stage, showing where the biggest spikes occur. These high demand steps turn into greater power plant emissions and higher production costs, increasing the environmental footprint of every roll of fabric.
           </p>
           
           <div id="fabric-viz" class="text-center my-4" style="position:relative; min-height: 800px;">
@@ -683,14 +602,9 @@
                 pointer-events: none;
                 z-index: 0;
               }
-              #fabric-viz .emoji-gear1 { top: 20px; left: 20px; animation: spin-slow 20s linear infinite; }
-              #fabric-viz .emoji-gear2 { bottom: 30px; right: 30px; animation: spin-slow 25s linear infinite reverse; }
+              #fabric-viz .emoji-gear1 { top: 20px; left: 20px; }
+              #fabric-viz .emoji-gear2 { bottom: 30px; right: 30px; }
               #fabric-viz .emoji-factory { top: 50%; right: 20px; transform: translateY(-50%); }
-              
-              @keyframes spin-slow {
-                from { transform: rotate(0deg); }
-                to { transform: rotate(360deg); }
-              }
               
               #fabric-radial {
                 position: relative;
@@ -781,6 +695,22 @@
                 0%, 100% { transform: scale(1); opacity: 0.3; }
                 50% { transform: scale(1.2); opacity: 0.5; }
               }
+              
+              /* Bar chart specific styles */
+              .axis-line {
+                stroke: #cbd5e1;
+                stroke-width: 2;
+              }
+              .axis-text {
+                font-size: 11px;
+                font-weight: 600;
+                fill: #334155;
+              }
+              .axis-label {
+                font-size: 13px;
+                font-weight: 700;
+                fill: #334155;
+              }
             </style>
 
             <div class="deco-circle-fabric deco-fab-1"></div>
@@ -791,7 +721,7 @@
               <div class="chart-emoji emoji-gear2">⚙️</div>
               <div class="chart-emoji emoji-factory">🏭</div>
               
-              <svg id="fabric-radial" width="700" height="700"></svg>
+              <svg id="fabric-radial" width="900" height="700"></svg>
               
               <!-- Tooltip -->
               <div id="tooltip2"></div>
@@ -803,9 +733,10 @@
             <span>Bar height represents maximum energy consumption (kWh/ton)</span>
           </div>
 
+          <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
           <script>
             (function() {
-              // ========== FABRIC PRODUCTION RADIAL ENERGY CHART ==========
+              // ========== FABRIC PRODUCTION BAR CHART ==========
               const data2 = [
                 { name: "Washing", min: 129, max: 3718 },
                 { name: "Singeing", min: 25, max: 1030 },
@@ -822,76 +753,75 @@
                 { name: "Thermal treatment", min: 120, max: 8800 }
               ];
 
-              const width2 = 700, height2 = 700;
-              const cx2 = width2 / 2, cy2 = height2 / 2;
+              const width2 = 900, height2 = 700;
               const svgEl2 = d3.select("#fabric-radial");
 
-              const aScale2 = d3.scaleBand()
-                .domain(data2.map(d => d.name))
-                .range([0, 2 * Math.PI])
-                .padding(0.08);
+              const margin = { top: 40, right: 40, bottom: 140, left: 80 };
+              const chartWidth = width2 - margin.left - margin.right;
+              const chartHeight = height2 - margin.top - margin.bottom;
 
-              const spinner2 = svgEl2.append("g")
-                .attr("transform", `translate(${cx2},${cy2})`);
+              const g = svgEl2.append("g")
+                .attr("transform", `translate(${margin.left},${margin.top})`);
 
-              const arc2 = d3.arc();
               const tooltip2 = d3.select("#tooltip2");
 
-              const innerRadius = 80;
-              const outerRadius = 280;
+              // X scale for categories
+              const xScale = d3.scaleBand()
+                .domain(data2.map(d => d.name))
+                .range([0, chartWidth])
+                .padding(0.2);
 
-              // Find the global max for consistent scaling across all segments
+              // Y scale for energy values
               const globalMax = d3.max(data2, d => d.max);
-              
-              // Create a global scale for all segments
-              const globalScale = d3.scaleLinear()
+              const yScale = d3.scaleLinear()
                 .domain([0, globalMax])
-                .range([innerRadius, outerRadius]);
+                .range([chartHeight, 0]);
 
               // Create color gradient for bars
               const colorScale = d3.scaleSequential()
                 .domain([0, data2.length - 1])
                 .interpolator(d3.interpolateRgb("#0ea5e9", "#10b981"));
 
-              // Gradient bars: from inner radius to max value (scaled globally)
-              spinner2.selectAll(".data-band")
+              // Draw bars
+              g.selectAll(".data-band")
                 .data(data2)
-                .join("path")
+                .join("rect")
                 .attr("class", "data-band")
+                .attr("x", d => xScale(d.name))
+                .attr("y", d => yScale(d.max))
+                .attr("width", xScale.bandwidth())
+                .attr("height", d => chartHeight - yScale(d.max))
                 .attr("fill", (d, i) => colorScale(i))
                 .attr("stroke", "#fff")
                 .attr("stroke-width", 2)
-                .attr("d", d => {
-                  return arc2({
-                    innerRadius: innerRadius,
-                    outerRadius: globalScale(d.max),
-                    startAngle: aScale2(d.name),
-                    endAngle: aScale2(d.name) + aScale2.bandwidth()
-                  });
-                })
+                .attr("rx", 8)
                 .style("filter", "drop-shadow(0 2px 4px rgba(14, 165, 233, 0.2))")
                 .on("mousemove", (event, d) => showTip(event, d))
                 .on("mouseleave", hideTip);
 
-              // Labels that spin with the chart
-              spinner2.selectAll("text")
-                .data(data2)
-                .join("text")
-                .attr("font-size", "12px")
-                .attr("font-weight", "700")
-                .attr("fill", "#334155")
+              // X axis
+              g.append("g")
+                .attr("transform", `translate(0,${chartHeight})`)
+                .call(d3.axisBottom(xScale))
+                .selectAll("text")
+                .attr("transform", "rotate(-45)")
+                .style("text-anchor", "end")
+                .attr("class", "axis-text");
+
+              // Y axis
+              g.append("g")
+                .call(d3.axisLeft(yScale).ticks(8))
+                .selectAll("text")
+                .attr("class", "axis-text");
+
+              // Y axis label
+              g.append("text")
+                .attr("transform", "rotate(-90)")
+                .attr("x", -chartHeight / 2)
+                .attr("y", -55)
                 .attr("text-anchor", "middle")
-                .attr("dominant-baseline", "middle")
-                .attr("transform", d => {
-                  const angle = aScale2(d.name) + aScale2.bandwidth() / 2;
-                  const radius = outerRadius + 40;
-                  const x = Math.cos(angle - Math.PI / 2) * radius;
-                  const y = Math.sin(angle - Math.PI / 2) * radius;
-                  const deg = (angle * 180 / Math.PI) - 90;
-                  const flip = (deg > 90 && deg < 270) ? 180 : 0;
-                  return `translate(${x},${y}) rotate(${deg + flip})`;
-                })
-                .text(d => d.name);
+                .attr("class", "axis-label")
+                .text("Energy Consumption (kWh/ton)");
 
               function showTip(event, d) {
                 tooltip2.style("opacity", 1)
@@ -903,22 +833,11 @@
               function hideTip() {
                 tooltip2.style("opacity", 0);
               }
-
-              // Smooth spinning animation
-              function spinChart() {
-                let rotation = 0;
-                function animate() {
-                  rotation += 0.2;
-                  spinner2.attr("transform", `translate(${cx2},${cy2}) rotate(${rotation})`);
-                  requestAnimationFrame(animate);
-                }
-                animate();
-              }
-
-              spinChart();
             })();
           </script>
         </div>
+
+
         <!-- ========== 3. DYEING ========== -->
         <div class="mt-4">
           <h3>3. Dyeing & Finishing </h3>
