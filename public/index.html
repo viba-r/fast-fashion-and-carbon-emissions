@@ -183,8 +183,8 @@
        <div class="mt-4">
           <h3>1. Raw Materials (Interactive)</h3>
           <p>
-           Visualizing the energy use of cotton and polyester highlights how differently each fabric consumes power during production. A toggle lets users compare which materials require the most energy in terms of water, pollution and energy. Higher energy demand translates to greater emissions and resource strain, making certain fabrics significantly more harmful in fast fashion supply chains.
-         </p>
+          Visualizing the energy use of cotton and polyester highlights how differently each fabric consumes power during production. A toggle lets users compare which materials require the most energy in terms of water, pollution and energy. Higher energy demand translates to greater emissions and resource strain, making certain fabrics significantly more harmful in fast fashion supply chains.
+        </p>
 
           <div id="raw-materials-viz" style="min-height: 600px;">
             <style>
@@ -267,13 +267,14 @@
                 border-radius: 24px;
                 box-shadow: 0 20px 60px rgba(0,0,0,0.1);
                 position: relative;
-                overflow: hidden;
+                overflow: visible;
                 border: 3px solid rgba(14, 165, 233, 0.1);
               }
               
               #raw-materials-viz .bar {
                 transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
                 filter: drop-shadow(0 4px 8px rgba(14, 165, 233, 0.2));
+                cursor: pointer;
               }
               
               #raw-materials-viz .bar:hover {
@@ -306,7 +307,7 @@
               }
               
               #raw-materials-viz .tooltip-rm {
-                position: absolute;
+                position: fixed;
                 padding: 18px 24px;
                 background: linear-gradient(135deg, #0ea5e9 0%, #10b981 100%);
                 border: 2px solid white;
@@ -324,14 +325,14 @@
               #raw-materials-viz .tooltip-rm strong {
                 color: white;
                 display: block;
-                margin-bottom: 10px;
+                margin-bottom: 8px;
                 font-size: 17px;
                 font-weight: 800;
               }
               
               #raw-materials-viz .tooltip-rm .tooltip-value {
                 color: rgba(255,255,255,0.95);
-                margin: 5px 0;
+                margin: 3px 0;
                 font-weight: 600;
               }
               
@@ -363,6 +364,7 @@
           </div>
         </div>
 
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
         <script>
           (function() {
             // Environmental impact data per kg of fiber
@@ -383,7 +385,7 @@
                 pollutants: 220,
                 color: '#06b6d4'
               },
-              'organic-cton': {
+              'organic-cotton': {
                 name: 'Organic Cotton',
                 water: 180,
                 energy: 34,
@@ -473,7 +475,7 @@
               .attr('rx', 12)
               .style('opacity', 0.9);
 
-            // NEW HOVER EFFECTS (actual values shown)
+            // FIXED HOVER EFFECTS (actual values shown)
             bars.on('mouseover', function(event, d) {
               const material = materialData[currentMaterial];
               const value = material[d.key];
@@ -482,16 +484,13 @@
                 .style('opacity', 1)
                 .html(`
                   <strong>${material.name}</strong>
-                  <div class="tooltip-value">${d.label}</div>
-                  <div class="tooltip-value"><strong>${value}</strong> ${d.unit}</div>
-                `)
-                .style('left', (event.pageX + 15) + 'px')
-                .style('top', (event.pageY - 30) + 'px');
+                  <div class="tooltip-value">${d.label}: <strong>${value.toLocaleString()}</strong> ${d.unit}</div>
+                `);
             })
             .on('mousemove', function(event) {
               tooltip
-                .style('left', (event.pageX + 15) + 'px')
-                .style('top', (event.pageY - 30) + 'px');
+                .style('left', (event.clientX + 15) + 'px')
+                .style('top', (event.clientY - 60) + 'px');
             })
             .on('mouseout', function() {
               tooltip.style('opacity', 0);
@@ -532,11 +531,11 @@
         </script>
 
 
-        <!-- ========== 2. FABRIC PRODUCTION ========== -->
+       <!-- ========== 2. FABRIC PRODUCTION ========== -->
         <div class="mt-4">
           <h3>2. Yarn & Fabric Production (Static Chart)</h3>
           <p>
-           Spinning, weaving, and finishing are some of the most energy-hungry steps in textile manufacturing, drawing large amounts of electricity to keep machines running. This chart compares the energy consumption ranges (kWh/ton) for each processing stage, showing where the biggest spikes occur. These high demand steps turn into greater power plant emissions and higher production costs, increasing the environmental footprint of every roll of fabric.
+          Spinning, weaving, and finishing are some of the most energy-hungry steps in textile manufacturing, drawing large amounts of electricity to keep machines running. This chart compares the energy consumption ranges (kWh/ton) for each processing stage, showing where the biggest spikes occur. These high demand steps turn into greater power plant emissions and higher production costs, increasing the environmental footprint of every roll of fabric.
           </p>
           
           <div id="fabric-viz" class="text-center my-4" style="position:relative; min-height: 800px;">
@@ -597,17 +596,6 @@
                 to { transform: rotate(360deg); }
               }
               
-              #fabric-viz .chart-emoji {
-                position: absolute;
-                font-size: 50px;
-                opacity: 0.08;
-                pointer-events: none;
-                z-index: 0;
-              }
-              #fabric-viz .emoji-gear1 { top: 20px; left: 20px; }
-              #fabric-viz .emoji-gear2 { bottom: 30px; right: 30px; }
-              #fabric-viz .emoji-factory { top: 50%; right: 20px; transform: translateY(-50%); }
-              
               #fabric-radial {
                 position: relative;
                 z-index: 1;
@@ -622,12 +610,12 @@
               }
               
               #tooltip2 {
-                position: absolute;
-                padding: 16px 20px;
+                position: fixed;
+                padding: 18px 24px;
                 background: linear-gradient(135deg, #0ea5e9 0%, #10b981 100%);
                 border: 2px solid white;
                 border-radius: 16px;
-                font-size: 14px;
+                font-size: 15px;
                 pointer-events: none;
                 opacity: 0;
                 box-shadow: 0 10px 30px rgba(14, 165, 233, 0.4);
@@ -636,14 +624,17 @@
                 transition: opacity 0.3s;
                 max-width: 280px;
               }
-              #tooltip2::before {
-                content: '⚡ ';
-                font-size: 16px;
-              }
               #tooltip2 strong {
                 color: white;
                 font-weight: 800;
-                font-size: 16px;
+                font-size: 17px;
+                display: block;
+                margin-bottom: 8px;
+              }
+              #tooltip2 .tooltip-value {
+                color: rgba(255,255,255,0.95);
+                margin: 3px 0;
+                font-weight: 600;
               }
               
               #fabric-legend {
@@ -654,10 +645,6 @@
                 font-weight: 600;
                 position: relative;
                 z-index: 1;
-              }
-              #fabric-legend::before {
-                content: '📊 ';
-                margin-right: 8px;
               }
               #fabric-legend .legend-box {
                 display: inline-block;
@@ -719,10 +706,6 @@
             <div class="deco-circle-fabric deco-fab-2"></div>
 
             <div class="chart-wrapper">
-              <div class="chart-emoji emoji-gear1">⚙️</div>
-              <div class="chart-emoji emoji-gear2">⚙️</div>
-              <div class="chart-emoji emoji-factory">🏭</div>
-              
               <svg id="fabric-radial" width="900" height="700"></svg>
               
               <!-- Tooltip -->
@@ -798,7 +781,8 @@
                 .attr("stroke-width", 2)
                 .attr("rx", 8)
                 .style("filter", "drop-shadow(0 2px 4px rgba(14, 165, 233, 0.2))")
-                .on("mousemove", (event, d) => showTip(event, d))
+                .on("mouseover", (event, d) => showTip(event, d))
+                .on("mousemove", (event, d) => moveTip(event, d))
                 .on("mouseleave", hideTip);
 
               // X axis
@@ -827,9 +811,17 @@
 
               function showTip(event, d) {
                 tooltip2.style("opacity", 1)
-                  .html(`<strong>${d.name}</strong><br>Min: ${d.min.toLocaleString()} kWh/t<br>Max: ${d.max.toLocaleString()} kWh/t`)
-                  .style("left", (event.pageX + 15) + "px")
-                  .style("top", (event.pageY - 30) + "px");
+                  .html(`
+                    <strong>${d.name}</strong>
+                    <div class="tooltip-value">Min: ${d.min.toLocaleString()} kWh/t</div>
+                    <div class="tooltip-value">Max: ${d.max.toLocaleString()} kWh/t</div>
+                  `);
+              }
+
+              function moveTip(event, d) {
+                tooltip2
+                  .style("left", (event.clientX + 15) + "px")
+                  .style("top", (event.clientY - 60) + "px");
               }
 
               function hideTip() {
@@ -838,7 +830,6 @@
             })();
           </script>
         </div>
-
 
         <!-- ========== 3. DYEING ========== -->
         <div class="mt-4">
