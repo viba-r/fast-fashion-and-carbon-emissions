@@ -363,172 +363,174 @@
           </div>
         </div>
 
-      <script>
-        (function() {
-          // Environmental impact data per kg of fiber
-          const materialData = {
-            'cotton': {
-              name: 'Cotton',
-              water: 10000,
-              energy: 55,
-              emissions: 5.89,
-              pollutants: 340,
-              color: '#0ea5e9'
-            },
-            'polyester': {
-              name: 'Polyester',
-              water: 62,
-              energy: 125,
-              emissions: 9.52,
-              pollutants: 220,
-              color: '#06b6d4'
-            },
-            'organic-cotton': {
-              name: 'Organic Cotton',
-              water: 180,
-              energy: 34,
-              emissions: 3.17,
-              pollutants: 45,
-              color: '#10b981'
-            },
-            'recycled-polyester': {
-              name: 'Recycled Polyester',
-              water: 45,
-              energy: 59,
-              emissions: 3.46,
-              pollutants: 90,
-              color: '#14b8a6'
-            }
-          };
+        <script>
+          (function() {
+            // Environmental impact data per kg of fiber
+            const materialData = {
+              'cotton': {
+                name: 'Cotton',
+                water: 10000,
+                energy: 55,
+                emissions: 5.89,
+                pollutants: 340,
+                color: '#0ea5e9'
+              },
+              'polyester': {
+                name: 'Polyester',
+                water: 62,
+                energy: 125,
+                emissions: 9.52,
+                pollutants: 220,
+                color: '#06b6d4'
+              },
+              'organic-cton': {
+                name: 'Organic Cotton',
+                water: 180,
+                energy: 34,
+                emissions: 3.17,
+                pollutants: 45,
+                color: '#10b981'
+              },
+              'recycled-polyester': {
+                name: 'Recycled Polyester',
+                water: 45,
+                energy: 59,
+                emissions: 3.46,
+                pollutants: 90,
+                color: '#14b8a6'
+              }
+            };
 
-          let currentMaterial = 'cotton';
-          const tooltip = d3.select('#tooltip-rm');
+            let currentMaterial = 'cotton';
+            const tooltip = d3.select('#tooltip-rm');
 
-          // Chart dimensions
-          const margin = {top: 40, right: 40, bottom: 80, left: 90};
-          const width = 900 - margin.left - margin.right;
-          const height = 450 - margin.top - margin.bottom;
+            // Chart dimensions
+            const margin = {top: 40, right: 40, bottom: 80, left: 90};
+            const width = 900 - margin.left - margin.right;
+            const height = 450 - margin.top - margin.bottom;
 
-          const svg = d3.select('#raw-materials-chart')
-            .attr('width', width + margin.left + margin.right)
-            .attr('height', height + margin.top + margin.bottom)
-            .append('g')
-            .attr('transform', `translate(${margin.left},${margin.top})`);
+            const svg = d3.select('#raw-materials-chart')
+              .attr('width', width + margin.left + margin.right)
+              .attr('height', height + margin.top + margin.bottom)
+              .append('g')
+              .attr('transform', `translate(${margin.left},${margin.top})`);
 
-          const categories = [
-            { key: 'water', label: 'Water', unit: 'L/kg', max: 11000 },
-            { key: 'energy', label: 'Energy', unit: 'MJ/kg', max: 140 },
-            { key: 'emissions', label: 'Emissions', unit: 'kg CO₂', max: 11 },
-            { key: 'pollutants', label: 'Pollutants', unit: 'index', max: 400 }
-          ];
+            const categories = [
+              { key: 'water', label: 'Water', unit: 'L/kg', max: 11000 },
+              { key: 'energy', label: 'Energy', unit: 'MJ/kg', max: 140 },
+              { key: 'emissions', label: 'Emissions', unit: 'kg CO₂', max: 11 },
+              { key: 'pollutants', label: 'Pollutants', unit: 'index', max: 400 }
+            ];
 
-          // Scales
-          const x = d3.scaleBand()
-            .domain(categories.map(d => d.label))
-            .range([0, width])
-            .padding(0.25);
+            // Scales
+            const x = d3.scaleBand()
+              .domain(categories.map(d => d.label))
+              .range([0, width])
+              .padding(0.25);
 
-          // Y scales for each metric
-          const yScales = {};
-          categories.forEach(cat => {
-            yScales[cat.key] = d3.scaleLinear()
-              .domain([0, cat.max])
-              .range([height, 0]);
-          });
-
-          // X axis
-          svg.append('g')
-            .attr('class', 'x-axis')
-            .attr('transform', `translate(0,${height})`)
-            .call(d3.axisBottom(x))
-            .selectAll('text')
-            .attr('class', 'axis-label')
-            .style('text-anchor', 'middle')
-            .attr('dy', '1em');
-
-          // Y axis (uses water scale as a reference)
-          svg.append('g')
-            .attr('class', 'y-axis')
-            .call(d3.axisLeft(yScales['water']).ticks(8));
-
-          // Y axis label
-          svg.append('text')
-            .attr('transform', 'rotate(-90)')
-            .attr('y', -65)
-            .attr('x', -height / 2)
-            .attr('class', 'axis-label')
-            .style('text-anchor', 'middle')
-            .text('Environmental Impact (various units)');
-
-          // Create bars
-          const bars = svg.selectAll('.bar')
-            .data(categories)
-            .enter()
-            .append('rect')
-            .attr('class', 'bar')
-            .attr('x', d => x(d.label))
-            .attr('width', x.bandwidth())
-            .attr('y', height)
-            .attr('height', 0)
-            .attr('fill', materialData[currentMaterial].color)
-            .attr('rx', 12)
-            .style('opacity', 0.9);
-
-          // Hover effects
-          bars.on('mouseover', function(event, d) {
-            const value = materialData[currentMaterial][d.key];
-            tooltip
-              .style('opacity', 1)
-              .html(`
-                <strong>${materialData[currentMaterial].name}</strong>
-                <div class="tooltip-value">${d.label}</div>
-                <div class="tooltip-value"><strong>${value.toLocaleString()}</strong> ${d.unit}</div>
-              `)
-              .style('left', (event.pageX + 15) + 'px')
-              .style('top', (event.pageY - 30) + 'px');
-          })
-          .on('mousemove', function(event) {
-            tooltip
-              .style('left', (event.pageX + 15) + 'px')
-              .style('top', (event.pageY - 30) + 'px');
-          })
-          .on('mouseout', function() {
-            tooltip.style('opacity', 0);
-          });
-
-          // Function to update chart
-          function updateChart(material) {
-            const data = materialData[material];
-            
-            bars.transition()
-              .duration(800)
-              .ease(d3.easeCubicOut)
-              .attr('y', d => {
-                const value = data[d.key];
-                return yScales[d.key](value);
-              })
-              .attr('height', d => {
-                const value = data[d.key];
-                return height - yScales[d.key](value);
-              })
-              .attr('fill', data.color)
-              .style('opacity', 0.9);
-          }
-
-          // Initial animation
-          updateChart(currentMaterial);
-
-          // Material selector functionality
-          document.querySelectorAll('#raw-materials-viz .material-btn').forEach(btn => {
-            btn.addEventListener('click', function() {
-              document.querySelectorAll('#raw-materials-viz .material-btn').forEach(b => b.classList.remove('active'));
-              this.classList.add('active');
-              currentMaterial = this.dataset.material;
-              updateChart(currentMaterial);
+            const yScales = {};
+            categories.forEach(cat => {
+              yScales[cat.key] = d3.scaleLinear()
+                .domain([0, cat.max])
+                .range([height, 0]);
             });
-          });
-        })();
-      </script>
+
+            // X axis
+            svg.append('g')
+              .attr('class', 'x-axis')
+              .attr('transform', `translate(0,${height})`)
+              .call(d3.axisBottom(x))
+              .selectAll('text')
+              .attr('class', 'axis-label')
+              .style('text-anchor', 'middle')
+              .attr('dy', '1em');
+
+            // Y axis (uses water scale as a reference)
+            svg.append('g')
+              .attr('class', 'y-axis')
+              .call(d3.axisLeft(yScales['water']).ticks(8));
+
+            // Y axis label
+            svg.append('text')
+              .attr('transform', 'rotate(-90)')
+              .attr('y', -65)
+              .attr('x', -height / 2)
+              .attr('class', 'axis-label')
+              .style('text-anchor', 'middle')
+              .text('Environmental Impact (various units)');
+
+            // Create bars
+            const bars = svg.selectAll('.bar')
+              .data(categories)
+              .enter()
+              .append('rect')
+              .attr('class', 'bar')
+              .attr('x', d => x(d.label))
+              .attr('width', x.bandwidth())
+              .attr('y', height)
+              .attr('height', 0)
+              .attr('fill', materialData[currentMaterial].color)
+              .attr('rx', 12)
+              .style('opacity', 0.9);
+
+            // NEW HOVER EFFECTS (actual values shown)
+            bars.on('mouseover', function(event, d) {
+              const material = materialData[currentMaterial];
+              const value = material[d.key];
+
+              tooltip
+                .style('opacity', 1)
+                .html(`
+                  <strong>${material.name}</strong>
+                  <div class="tooltip-value">${d.label}</div>
+                  <div class="tooltip-value"><strong>${value}</strong> ${d.unit}</div>
+                `)
+                .style('left', (event.pageX + 15) + 'px')
+                .style('top', (event.pageY - 30) + 'px');
+            })
+            .on('mousemove', function(event) {
+              tooltip
+                .style('left', (event.pageX + 15) + 'px')
+                .style('top', (event.pageY - 30) + 'px');
+            })
+            .on('mouseout', function() {
+              tooltip.style('opacity', 0);
+            });
+
+            // Function to update chart
+            function updateChart(material) {
+              const data = materialData[material];
+              
+              bars.transition()
+                .duration(800)
+                .ease(d3.easeCubicOut)
+                .attr('y', d => {
+                  const value = data[d.key];
+                  return yScales[d.key](value);
+                })
+                .attr('height', d => {
+                  const value = data[d.key];
+                  return height - yScales[d.key](value);
+                })
+                .attr('fill', data.color)
+                .style('opacity', 0.9);
+            }
+
+            // Initial animation
+            updateChart(currentMaterial);
+
+            // Material selector functionality
+            document.querySelectorAll('#raw-materials-viz .material-btn').forEach(btn => {
+              btn.addEventListener('click', function() {
+                document.querySelectorAll('#raw-materials-viz .material-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                currentMaterial = this.dataset.material;
+                updateChart(currentMaterial);
+              });
+            });
+          })();
+        </script>
+
 
         <!-- ========== 2. FABRIC PRODUCTION ========== -->
         <div class="mt-4">
