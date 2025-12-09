@@ -872,15 +872,12 @@ The animated washer and dryer highlight these resource demands, as washing machi
 
   </p>
 
-  <!-- Visualization container — must come BEFORE the script -->
   <div id="use-phase-viz"></div>
 
   <script>
   (function () {
 
-    // =============================
-    // OVERALL SVG SETUP
-    // =============================
+
     const width = 1200;
     const height = 1200;
 
@@ -889,9 +886,7 @@ The animated washer and dryer highlight these resource demands, as washing machi
         .attr("height", height)
         .style("font-family", "'Source Sans 3', sans-serif");
 
-    // ================================================================
-    // SECTION 1: TOP BAR CHART — UPDATED TO BLUE
-    // ================================================================
+    // horizontal bar chart for a single load
     const laundryData = [
       { label: "30°C wash, line dry", value: 0.6 },
       { label: "40°C wash, line dry", value: 0.7 },
@@ -967,9 +962,7 @@ The animated washer and dryer highlight these resource demands, as washing machi
       .attr("fill", "#1e3d5a")
       .text("Global CO₂ emissions from Washing and Drying Per Year");
 
-    // ================================================================
-    // ANIMATED WASHER + DRYER MODULE
-    // ================================================================
+    // animated washer + dryer
     const bottomOffset = topChartHeight + 60;
 
     const washerStats = ["19 billion m³ of water", "62 million tons of CO₂", "annually"];
@@ -1060,9 +1053,7 @@ The animated washer and dryer highlight these resource demands, as washing machi
           }
         });
 
-    // ================================================================
-    // GLOBAL CO₂ BAR CHART
-    // ================================================================
+    // global co2 emissions bar chart
     const co2Data = [
       {name:"Washing Machines", co2:62e6},
       {name:"Dryers", co2:111e6}
@@ -1118,7 +1109,6 @@ The animated washer and dryer highlight these resource demands, as washing machi
         .attr("transform", `translate(0,${chartHeight})`)
         .call(d3.axisBottom(xScale));
 
-    // ⭐ Append the SVG into your Consumer Use section
     document.getElementById("use-phase-viz").appendChild(svg.node());
 
   })();
@@ -1137,21 +1127,13 @@ The bar chart below highlights how this waste is unevenly distributed worldwide.
 
           </p>
 
-          <!-- Container for disposal visualization -->
           <div id="disposal-viz"></div>
 
-
-          <!-- Inline D3 code for Disposal section -->
           <script>
             (function () {
-              // ==========================
-              // DATA
-              // ==========================
             
 
-  // ==========================
-// DATA — UPDATED COLOR SCHEME (greens + blues only)
-// ==========================
+  // green/blue color scheme
 const pathways = [
   { name: "Landfilled", percent: 55, color: "#2e7d32", description: "55% of textile waste is sent to landfills." },   // dark green
   { name: "Incinerated", percent: 25, color: "#66bb6a", description: "25% of textile waste is incinerated around the world." }, // medium green
@@ -1173,9 +1155,7 @@ const pathways = [
     { country: "Other nations", waste: 46.145 }   // remainder to reach ~92M
   ];
 
-  // ==========================
-  // CONTAINER
-  // ==========================
+
   const width = 900;
   const decisionHeight = 320;
   const mainHeight = 900;
@@ -1185,9 +1165,7 @@ const pathways = [
     .style("width", width + "px")
     .style("font-family", "'Source Sans 3', system-ui, sans-serif");
 
-  // ============================================================
-  // 1) DECISION MODULE – WHAT TO DO WITH 1KG OF TEXTILE WASTE
-  // ============================================================
+  // 1kg of textile waste
   container.append("h3")
     .text("What do you want to do with your textile waste? (1 kilogram)")
     .style("margin", "0 0 10px 0");
@@ -1233,7 +1211,7 @@ const pathways = [
     .style("align-items", "center")
     .text("Select an option below to see what happens to your clothes, and how it fits into the global textile waste picture.");
 
-  // Buttons under the decision box — UPDATED COLORS TO MATCH PIE
+  // buttons match colors of pie
 const choices = [
   { name: "Landfill", color: "#2e7d32" },       // dark green
   { name: "Incinerate", color: "#66bb6a" },     // medium green
@@ -1264,8 +1242,8 @@ const choices = [
       .on("click", () => updateChoice(choice));
   });
 
-  // Placeholder; real function defined after pie is created
-  let setPieHighlight = mode => {};  // will be overwritten
+
+  let setPieHighlight = mode => {}; 
 
   function updateChoice(choice) {
   let text;
@@ -1287,8 +1265,8 @@ const choices = [
   textDiv.transition().duration(200).style("opacity", 0)
     .on("end", () => {
       textDiv.text(text)
-        .style("color", choice.color)  // UPDATED COLOR
-        .style("font-size", "20px");   // OPTIONAL: easier to read
+        .style("color", choice.color)  
+        .style("font-size", "20px");  
       textDiv.transition().duration(250).style("opacity", 1);
     });
 
@@ -1300,9 +1278,7 @@ const choices = [
 }
 
 
-  // ============================================================
-  // 2) MAIN VISUAL – PIE + BAR CHART
-  // ============================================================
+  // pie + bar chart
   const mainSvg = container.append("svg")
     .attr("width", width)
     .attr("height", mainHeight);
