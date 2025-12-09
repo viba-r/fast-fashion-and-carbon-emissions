@@ -356,6 +356,10 @@
               <button class="material-btn" data-material="polyester">Polyester</button>
               <button class="material-btn" data-material="organic-cotton">Organic Cotton</button>
               <button class="material-btn" data-material="recycled-polyester">Recycled Polyester</button>
+              <button class="material-btn" data-material="nylon">Nylon</button>
+              <button class="material-btn" data-material="linen">Linen</button>
+              <button class="material-btn" data-material="wool">Wool</button>
+
             </div>
 
             <div class="chart-container">
@@ -434,20 +438,31 @@
             .attr("rx", 12)
             .style("opacity", 0.9);
 
+          const labels = svg.selectAll(".bar-label")
+            .data(categories)
+            .enter()
+            .append("text")
+            .attr("class", "bar-label")
+            .attr("text-anchor", "middle")
+            .style("font-size", "13px")
+            .style("font-weight", "700")
+            .style("fill", "#334155")
+            .attr("x", d => x(d.label) + x.bandwidth() / 2)
+            .attr("y", height - 5)
+            .text("");
+
           bars.on("mouseover", function(event, d) {
             const m = materialData[currentMaterial];
             if (!m) return;
-            tooltip
-              .style("opacity", 1)
+            tooltip.style("opacity", 1)
               .html(`
                 <strong>${m.name}</strong>
                 <div class="tooltip-value">${d.label}: <strong>${m[d.key].toLocaleString()}</strong> ${d.unit}</div>
               `);
           })
           .on("mousemove", function(event) {
-            tooltip
-              .style("left", (event.clientX + 15) + "px")
-              .style("top", (event.clientY - 60) + "px");
+            tooltip.style("left", (event.clientX + 15) + "px")
+                  .style("top", (event.clientY - 60) + "px");
           })
           .on("mouseout", () => tooltip.style("opacity", 0));
 
@@ -457,11 +472,13 @@
 
             bars.transition()
               .duration(800)
-              .ease(d3.easeCubicOut)
               .attr("y", d => y(m[d.key]))
-              .attr("height", d => height - y(m[d.key]))
-              .attr("fill", "#0ea5e9")
-              .style("opacity", 0.9);
+              .attr("height", d => height - y(m[d.key]));
+
+            labels.transition()
+              .duration(800)
+              .attr("y", d => y(m[d.key]) - 10)
+              .text(d => m[d.key].toFixed(1));
           }
 
           document.querySelectorAll("#raw-materials-viz .material-btn").forEach(btn => {
@@ -481,6 +498,9 @@
               if (x.includes("recycled")) return "recycled-polyester";
               if (x.includes("cotton")) return "cotton";
               if (x.includes("polyester")) return "polyester";
+              if (x.includes("nylon")) return "nylon";
+              if (x.includes("linen")) return "linen";
+              if (x.includes("wool")) return "wool";
               return x;
             }
 
@@ -488,7 +508,6 @@
 
             grouped.forEach((vals, key) => {
               const avg = col => d3.mean(vals, v => +v[col] || 0);
-
               materialData[key] = {
                 name: key,
                 water: avg("Water_Consumption"),
@@ -500,28 +519,19 @@
 
             const allVals = [];
             Object.values(materialData).forEach(m => {
-              categories.forEach(cat => {
-                allVals.push(m[cat.key]);
-              });
+              categories.forEach(cat => allVals.push(m[cat.key]));
             });
 
             const globalMax = d3.max(allVals);
-            y = d3.scaleLinear()
-              .domain([0, globalMax])
-              .range([height, 0]);
+            y = d3.scaleLinear().domain([0, globalMax]).range([height, 0]);
 
             yAxisG.call(d3.axisLeft(y).ticks(6));
 
             updateChart(currentMaterial);
-
           });
 
         })();
         </script>
-
-
-
-
 
        <!-- ========== 2. FABRIC PRODUCTION ========== -->
         <div class="mt-4">
