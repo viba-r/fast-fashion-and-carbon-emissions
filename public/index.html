@@ -368,150 +368,157 @@
           </div>
         </div>
 
-       
-      <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
-      <script>
-      (function() {
+              
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+        <script>
+        (function() {
 
-        const DATA_URL = "materials.csv";
-        const tooltip = d3.select("#tooltip-rm");
-        const materialData = {};
-        let currentMaterial = "cotton";
+          const DATA_URL = "materials.csv";
+          const tooltip = d3.select("#tooltip-rm");
+          const materialData = {};
+          let currentMaterial = "cotton";
 
-        const margin = { top: 40, right: 40, bottom: 80, left: 90 };
-        const width = 900 - margin.left - margin.right;
-        const height = 450 - margin.top - margin.bottom;
+          const margin = { top: 40, right: 40, bottom: 80, left: 90 };
+          const width = 900 - margin.left - margin.right;
+          const height = 450 - margin.top - margin.bottom;
 
-        const svg = d3.select("#raw-materials-chart")
-          .attr("width", width + margin.left + margin.right)
-          .attr("height", height + margin.top + margin.bottom)
-          .append("g")
-          .attr("transform", `translate(${margin.left}, ${margin.top})`);
+          const svg = d3.select("#raw-materials-chart")
+            .attr("width", width + margin.left + margin.right)
+            .attr("height", height + margin.top + margin.bottom)
+            .append("g")
+            .attr("transform", `translate(${margin.left}, ${margin.top})`);
 
-        const categories = [
-          { key: "water", label: "Water", unit: "L/kg" },
-          { key: "energy", label: "Energy", unit: "MJ/kg" },
-          { key: "emissions", label: "Emissions", unit: "kg CO₂" },
-          { key: "pollutants", label: "Pollutants", unit: "index" }
-        ];
+          const categories = [
+            { key: "water", label: "Water", unit: "L/kg" },
+            { key: "energy", label: "Energy", unit: "MJ/kg" },
+            { key: "emissions", label: "Emissions", unit: "kg CO₂" },
+            { key: "pollutants", label: "Pollutants", unit: "index" }
+          ];
 
-        const x = d3.scaleBand()
-          .domain(categories.map(d => d.label))
-          .range([0, width])
-          .padding(0.25);
+          const x = d3.scaleBand()
+            .domain(categories.map(d => d.label))
+            .range([0, width])
+            .padding(0.25);
 
-        const yScales = {};
+          let y = null;
 
-        svg.append("g")
-          .attr("class", "x-axis")
-          .attr("transform", `translate(0, ${height})`)
-          .call(d3.axisBottom(x))
-          .selectAll("text")
-          .attr("class", "axis-label")
-          .style("text-anchor", "middle")
-          .attr("dy", "1em");
+          svg.append("g")
+            .attr("class", "x-axis")
+            .attr("transform", `translate(0, ${height})`)
+            .call(d3.axisBottom(x))
+            .selectAll("text")
+            .attr("class", "axis-label")
+            .style("text-anchor", "middle")
+            .attr("dy", "1em");
 
-        const yAxisG = svg.append("g").attr("class", "y-axis");
+          const yAxisG = svg.append("g").attr("class", "y-axis");
 
-        svg.append("text")
-          .attr("transform", "rotate(-90)")
-          .attr("y", -65)
-          .attr("x", -height / 2)
-          .attr("class", "axis-label")
-          .style("text-anchor", "middle")
-          .text("Environmental Impact (various units)");
+          svg.append("text")
+            .attr("transform", "rotate(-90)")
+            .attr("y", -65)
+            .attr("x", -height / 2)
+            .attr("class", "axis-label")
+            .style("text-anchor", "middle")
+            .text("Environmental Impact (various units)");
 
-        const bars = svg.selectAll(".bar")
-          .data(categories)
-          .enter()
-          .append("rect")
-          .attr("class", "bar")
-          .attr("x", d => x(d.label))
-          .attr("width", x.bandwidth())
-          .attr("y", height)
-          .attr("height", 0)
-          .attr("fill", "#0ea5e9")
-          .attr("rx", 12)
-          .style("opacity", 0.9);
+          const bars = svg.selectAll(".bar")
+            .data(categories)
+            .enter()
+            .append("rect")
+            .attr("class", "bar")
+            .attr("x", d => x(d.label))
+            .attr("width", x.bandwidth())
+            .attr("y", height)
+            .attr("height", 0)
+            .attr("fill", "#0ea5e9")
+            .attr("rx", 12)
+            .style("opacity", 0.9);
 
-        bars.on("mouseover", function(event, d) {
-          const m = materialData[currentMaterial];
-          if (!m) return;
-          tooltip
-            .style("opacity", 1)
-            .html(`
-              <strong>${m.name}</strong>
-              <div class="tooltip-value">${d.label}: <strong>${m[d.key].toLocaleString()}</strong> ${d.unit}</div>
-            `);
-        })
-        .on("mousemove", function(event) {
-          tooltip
-            .style("left", (event.clientX + 15) + "px")
-            .style("top", (event.clientY - 60) + "px");
-        })
-        .on("mouseout", () => tooltip.style("opacity", 0));
+          bars.on("mouseover", function(event, d) {
+            const m = materialData[currentMaterial];
+            if (!m) return;
+            tooltip
+              .style("opacity", 1)
+              .html(`
+                <strong>${m.name}</strong>
+                <div class="tooltip-value">${d.label}: <strong>${m[d.key].toLocaleString()}</strong> ${d.unit}</div>
+              `);
+          })
+          .on("mousemove", function(event) {
+            tooltip
+              .style("left", (event.clientX + 15) + "px")
+              .style("top", (event.clientY - 60) + "px");
+          })
+          .on("mouseout", () => tooltip.style("opacity", 0));
 
-        function updateChart(material) {
-          const m = materialData[material];
-          if (!m) return;
+          function updateChart(material) {
+            const m = materialData[material];
+            if (!m || !y) return;
 
-          bars.transition()
-            .duration(800)
-            .ease(d3.easeCubicOut)
-            .attr("y", d => yScales[d.key](m[d.key]))
-            .attr("height", d => height - yScales[d.key](m[d.key]))
-            .attr("fill", "#0ea5e9");
-        }
-
-        document.querySelectorAll("#raw-materials-viz .material-btn").forEach(btn => {
-          btn.addEventListener("click", function() {
-            document.querySelectorAll("#raw-materials-viz .material-btn").forEach(b => b.classList.remove("active"));
-            this.classList.add("active");
-            currentMaterial = this.dataset.material;
-            updateChart(currentMaterial);
-          });
-        });
-
-        d3.csv(DATA_URL, d3.autoType).then(rows => {
-
-          function normalizeType(t) {
-            const x = t.toLowerCase();
-            if (x.includes("cotton") && !x.includes("organic")) return "cotton";
-            if (x.includes("polyester") && !x.includes("recycled")) return "polyester";
-            if (x.includes("organic")) return "organic-cotton";
-            if (x.includes("recycled")) return "recycled-polyester";
-            return x;
+            bars.transition()
+              .duration(800)
+              .ease(d3.easeCubicOut)
+              .attr("y", d => y(m[d.key]))
+              .attr("height", d => height - y(m[d.key]))
+              .attr("fill", "#0ea5e9")
+              .style("opacity", 0.9);
           }
 
-          const grouped = d3.group(rows, r => normalizeType(r.Product_Type));
-
-          grouped.forEach((vals, key) => {
-            const avg = col => d3.mean(vals, v => +v[col] || 0);
-
-            materialData[key] = {
-              name: key,
-              water: avg("Water_Consumption"),
-              energy: avg("Energy_Consumption"),
-              emissions: avg("Greenhouse_Gas_Emissions"),
-              pollutants: avg("Pollutants_Emitted"),
-              color: "#0ea5e9"
-            };
+          document.querySelectorAll("#raw-materials-viz .material-btn").forEach(btn => {
+            btn.addEventListener("click", function() {
+              document.querySelectorAll("#raw-materials-viz .material-btn").forEach(b => b.classList.remove("active"));
+              this.classList.add("active");
+              currentMaterial = this.dataset.material;
+              updateChart(currentMaterial);
+            });
           });
 
-          categories.forEach(cat => {
-            const allVals = Object.values(materialData).map(m => m[cat.key]);
-            const maxVal = d3.max(allVals);
-            yScales[cat.key] = d3.scaleLinear().domain([0, maxVal]).range([height, 0]);
+          d3.csv(DATA_URL, d3.autoType).then(rows => {
+
+            function normalizeType(t) {
+              const x = t.toLowerCase();
+              if (x.includes("organic")) return "organic-cotton";
+              if (x.includes("recycled")) return "recycled-polyester";
+              if (x.includes("cotton")) return "cotton";
+              if (x.includes("polyester")) return "polyester";
+              return x;
+            }
+
+            const grouped = d3.group(rows, r => normalizeType(r.Product_Type));
+
+            grouped.forEach((vals, key) => {
+              const avg = col => d3.mean(vals, v => +v[col] || 0);
+
+              materialData[key] = {
+                name: key,
+                water: avg("Water_Consumption"),
+                energy: avg("Energy_Consumption"),
+                emissions: avg("Greenhouse_Gas_Emissions"),
+                pollutants: avg("Pollutants_Emitted")
+              };
+            });
+
+            const allVals = [];
+            Object.values(materialData).forEach(m => {
+              categories.forEach(cat => {
+                allVals.push(m[cat.key]);
+              });
+            });
+
+            const globalMax = d3.max(allVals);
+            y = d3.scaleLinear()
+              .domain([0, globalMax])
+              .range([height, 0]);
+
+            yAxisG.call(d3.axisLeft(y).ticks(6));
+
+            updateChart(currentMaterial);
+
           });
 
-          yAxisG.call(d3.axisLeft(yScales.water).ticks(6));
+        })();
+        </script>
 
-          updateChart(currentMaterial);
-
-        });
-
-      })();
-      </script>
 
 
 
