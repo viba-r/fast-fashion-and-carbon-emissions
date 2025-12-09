@@ -15,6 +15,10 @@ https://www.uniformmarket.com/statistics/global-apparel-industry-statistics
 
 https://www.uniformmarket.com/statistics/fast-fashion-statistics 
 
+https://www.sciencedirect.com/science/article/pii/S1364032112002122 
+
+https://www.kaggle.com/datasets/purohitgaurav/plastic-based-textiles-in-clothing-industry 
+
 Generative AI usage:
 
 
