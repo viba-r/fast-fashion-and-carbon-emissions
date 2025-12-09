@@ -19,6 +19,18 @@ https://www.sciencedirect.com/science/article/pii/S1364032112002122
 
 https://www.kaggle.com/datasets/purohitgaurav/plastic-based-textiles-in-clothing-industry 
 
+https://businesswaste.com/waste-types/textile-waste/textile-waste-facts/#:~:text=waste-,is%20produced%20each%20year?,many%20of%20us%20approach%20clothes.
+
+https://www.co2everything.com/co2e-of/washing-load-40c-with-dryer
+
+https://www.theguardian.com/environment/green-living-blog/2010/nov/25/carbon-footprint-load-laundry
+
+https://www.whirlpoolcorp.com/latest-news/half-the-global-population-washes-clothes-by-hand-whirlpool-foundation-the-washing-machine-project-helping-address-with-thousands-of-manual-washing-machines.html
+
+https://wits.worldbank.org/CountryProfile/en/Country/USA/Year/2023/TradeFlow/Import/Partner/by-country/Product/50-63_TextCloth 
+
+https://unctadstat.unctad.org/EN/TransportCost.html
+
 Generative AI usage:
 
 
