@@ -31,7 +31,8 @@ https://wits.worldbank.org/CountryProfile/en/Country/USA/Year/2023/TradeFlow/Imp
 
 https://unctadstat.unctad.org/EN/TransportCost.html
 
-Generative AI usage:
+Generative AI usage: Our group utilized ChatGPT to assist in development of many of the interactive portions of our animations. However, the ideation, design, and baseline visuals were all created and coded by us.
+We also used this D3 globe template for our transporation visual: https://observablehq.com/@michael-keith/draggable-globe-in-d3
 
 
 The files in the [public](/public) directory are deployed to: https://cse442.pages.cs.washington.edu/25au/fp/fast-fashion-and-carbon-emissions
